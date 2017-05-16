@@ -21,6 +21,7 @@ Method | Parameters | Modifier | Description
 `loadPlatform()` | `homebridge`, `packageJson`, `name`, `platformConstructor` | final `static` | Called by homebridge (through `index.js`) to load the plugin.
 `msg()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `newError()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
+`on()` | `event`, `f` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 `setName()` | `name` | |Inherited from [`LibObject`](LibObject).
 `warning()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 
