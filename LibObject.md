@@ -1,11 +1,13 @@
 `LibObject` is an abstract superclass that serves as a base class for all homebridge-lib classes.  It provides basic functionality for logging and error handling, common to `LibPlatform`, `LibAccessory`, `LibService`, and `LibCharacteristic`.
 
-### Attributes
-`LibObject` maintains the following public attributes:
+### Properties
+`LibObject` provides the following properties:
 
-Attribute | Type | Getter | Setter | Description
---------- | ---- | ------ | ------ | -----------
-_name_ | string | `getName()` | `constructor()` <br>`setName()` | Object name. <br>Any message written by `error()`, `warning()`, `info()`, or `debug()` is prepended with _name_.
+Property | Type | Description
+-------- | ---- | -----------
+`Characteristic` | | HAP-NodeJS Characteristic.
+`Service` | | HAP-NodeJS Service.
+`name` | string | Object name. <br>Any message written by `error()`, `warning()`, `info()`, or `debug()` is prepended with _name_.
 
 ### Methods
 `LibObject` provides the following public methods:
