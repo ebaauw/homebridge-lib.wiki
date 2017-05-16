@@ -1,11 +1,15 @@
 `LibPlatform` is an abstract superclass that handles the interaction with homebridge for a dynamic platform plugin.  An actual homebridge plugin creates a (final) subclass of `LibPlatform`, extending it to discover the devices to be exposed to HomeKit.
 
-### Attributes
-`LibPlatform` maintains the following public attributes:
+### Properties
+`LibPlatform ` provides the following properties:
 
-Attribute | Type | Getter | Setter | Description
---------- | ---- | ------ | ------ | -----------
-_name_ | string | `getName()` | `setName()` | Typically left blank. <br>Inherited from [`LibObject`](LibObject).
+Property | Set | Type | Description
+-------- | --- | ---- | -----------
+`Accessory` | | function | Inherited from [`LibObject`](LibObject).
+`Characteristic` | | function | Inherited from [`LibObject`](LibObject).
+`Service` | | function | Inherited from [`LibObject`](LibObject).
+`name` | Y | string | Typically left empty. <br>Inherited from [`LibObject`](LibObject).
+`platform` | | function | Reference to `this`. <br>Inherited from [`LibObject`](LibObject).
 
 ### Methods
 `LibPlatform` provides the following public methods:
@@ -14,17 +18,15 @@ Method | Parameters | Modifier | Description
 ------ | --------- | --- | -----------
 `configureAccessory()` | `accessory` | final | Called by homebridge to restore an accessory from persistent storage.
 `constructor()` | `log`, `configJson`, `homebridge` | abstract | Called by homebridge to initialise the plugin.
-`createCharacteristic()` | `name`, `uuid`, `props` | final `static` | Create custom HomeKit characteristic.
-`createService()` | `name`, `uuid`, `characteristics`, `optionalCharacteristics` | final `static` | Create custom HomeKit service.
+`static createCharacteristic()` | `name`, `uuid`, `props` | final | Create custom HomeKit characteristic.
+`static createService()` | `name`, `uuid`, `characteristics`, `optionalCharacteristics` | final | Create custom HomeKit service.
 `debug()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `error()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
-`getName()` | | | Inherited from [`LibObject`](LibObject).
 `info()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
-`loadPlatform()` | `homebridge`, `packageJson`, `name`, `platformConstructor` | final `static` | Called by homebridge (through `index.js`) to load the plugin.
+`static loadPlatform()` | `homebridge`, `packageJson`, `name`, `platformConstructor` | final | Called by homebridge (through `index.js`) to load the plugin.
 `msg()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `newError()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `on()` | `eventName`, `listener` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
-`setName()` | `name` | |Inherited from [`LibObject`](LibObject).
 `warning()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 
 ### Events
