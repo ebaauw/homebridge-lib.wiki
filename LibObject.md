@@ -5,8 +5,9 @@
 
 Property | Type | Description
 -------- | ---- | -----------
-`Characteristic` | function | HAP-NodeJS Characteristic.
-`Service` | function | HAP-NodeJS Service.
+`Accessory` | function | Platform accessory from homebridge.
+`Characteristic` | function | HomeKit characteristic from HAP-NodeJS.
+`Service` | function | HomeKit service from HAP-NodeJS.
 `name` | string | Object name. <br>Any message written by `error()`, `warning()`, `info()`, or `debug()` is prepended with _name_.
 
 ### Methods
