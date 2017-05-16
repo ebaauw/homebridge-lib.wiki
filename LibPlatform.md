@@ -29,5 +29,5 @@ Event | Parameters | Description
 Event | Parameters | Description
 ----- | ---------- | -----------
 `heartbeat` | `beat` | Emitted every second.
-`upnpDeviceAlive | `address`, `response` | Emitted when a new UPnP device is found by the UPnP listener.
-`upnpDeviceFound | `address`, `response` | Emitted when a new UPnP device is found by UPnP search.
+`upnpDeviceAlive` | `address`, `response` | Emitted when a new UPnP device is found by the UPnP listener.
+`upnpDeviceFound` | `address`, `response` | Emitted when a new UPnP device is found by UPnP search.
