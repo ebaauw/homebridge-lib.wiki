@@ -5,7 +5,7 @@
 
 Attribute | Type | Getter | Setter | Description
 --------- | ---- | ------ | ------ | -----------
-_name_ | string | `getName()` | `constructor()` <br>`setName()` | Typically left blank. <br>Inherited from [`LibObject`](LibObject).
+_name_ | string | `getName()` | `setName()` | Typically left blank. <br>Inherited from [`LibObject`](LibObject).
 
 ### Methods
 `LibPlatform` provides the following public methods:
