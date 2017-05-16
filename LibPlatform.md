@@ -12,13 +12,13 @@ _name_ | string | `getName()` | `setName()` | Typically left blank. <br>Inherite
 
 Method | Parameters | Modifier | Description
 ------ | --------- | --- | -----------
-`configureAccessory()` | `accessory` | final | Called by home bridge to load an accessory from persistent storage.
+`configureAccessory()` | `accessory` | final | Called by homebridge to restore an accessory from persistent storage.
 `constructor()` | `log`, `configJson`, `homebridge` | abstract | Called by homebridge to initialise the plugin.
 `debug()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `error()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `getName()` | | | Inherited from [`LibObject`](LibObject).
 `info()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
-`loadPlatform()` | `homebridge`, `packageJson`, `name`, `platformConstructor` | final `static` | Called by home bridge (through `index.js`) to load the plugin.
+`loadPlatform()` | `homebridge`, `packageJson`, `name`, `platformConstructor` | final `static` | Called by homebridge (through `index.js`) to load the plugin.
 `msg()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `newError()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `setName()` | `name` | |Inherited from [`LibObject`](LibObject).
@@ -31,6 +31,7 @@ Method | Parameters | Modifier | Description
 Event | Parameters | Description
 ----- | ---------- | -----------
 `didFinishLaunching` | | Emitted by homebridge when initialisation is done.
+`error` | `err` | Inherited from [`LibObject`](LibObject).
 `exit` | `status` | Emitted by NodeJS when exiting.
 
 `LibPlatform` emits the following events:
