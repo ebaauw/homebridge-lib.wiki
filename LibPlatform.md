@@ -38,7 +38,7 @@ Event | Parameters | Description
 `didFinishLaunching` | | Emitted by homebridge when initialisation is done.
 `error` | `err` | Inherited from [`LibObject`](LibObject).
 `exit` | `status` | Emitted by NodeJS when exiting.
-`uncaughtException` | `err` | Emitted by NodeJS.  [Double-check if needed]
+`uncaughtException` | `err` | Emitted by NodeJS.
 
 `LibPlatform` emits the following events:
 
