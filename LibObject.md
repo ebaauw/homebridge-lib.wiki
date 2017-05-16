@@ -5,7 +5,7 @@
 
 Attribute | Type | Getter | Setter | Description
 --------- | ---- | ------ | ------ | -----------
-_name_ | string | `getName()` | `constructor()` <br>`setName()` | Any message written by `error()`, `warning()`, `info()`, or `debug()` is prepended with _name_.
+_name_ | string | `getName()` | `constructor()` <br>`setName()` | Object name. <br>Any message written by `error()`, `warning()`, `info()`, or `debug()` is prepended with _name_.
 
 ### Methods
 `LibObject` provides the following public methods:
