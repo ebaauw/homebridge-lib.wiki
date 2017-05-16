@@ -21,7 +21,7 @@ Method | Parameters | Modifier | Description
 `loadPlatform()` | `homebridge`, `packageJson`, `name`, `platformConstructor` | final `static` | Called by homebridge (through `index.js`) to load the plugin.
 `msg()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `newError()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
-`on()` | `event`, `callback` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+`on()` | `eventName`, `listener` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 `setName()` | `name` | |Inherited from [`LibObject`](LibObject).
 `warning()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 
@@ -34,6 +34,7 @@ Event | Parameters | Description
 `didFinishLaunching` | | Emitted by homebridge when initialisation is done.
 `error` | `err` | Inherited from [`LibObject`](LibObject).
 `exit` | `status` | Emitted by NodeJS when exiting.
+`uncaughtException` | `err` | Emitted by NodeJS.  [Double-check if needed]
 
 `LibPlatform` emits the following events:
 
