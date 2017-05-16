@@ -23,8 +23,6 @@ Method | Parameters | Modifier | Description
 `setName()` | `name` | | Sets the value of _name_ to `name`.
 `warning()` | `msg`, ... | final | Writes a formatted warning message to homebridge's standard error.
 
-Note that `LibObject` extends [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter), so the methods provided by that class are also provided through `LibObject`, notably `on()` and `emit()`.
-
 ### Events
 
 `LibObject` handles the following events:
