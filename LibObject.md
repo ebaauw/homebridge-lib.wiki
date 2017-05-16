@@ -3,12 +3,13 @@
 ### Properties
 `LibObject` provides the following properties:
 
-Property | Type | Description
--------- | ---- | -----------
-`Accessory` | function | Platform accessory from homebridge.
-`Characteristic` | function | HomeKit characteristic from HAP-NodeJS.
-`Service` | function | HomeKit service from HAP-NodeJS.
-`name` | string | Object name. <br>Any message written by `error()`, `warning()`, `info()`, or `debug()` is prepended with _name_.
+Property | Set | Type | Description
+-------- | --- | ---- | -----------
+`Accessory` | | function | Platform accessory from homebridge.
+`Characteristic` | | function | HomeKit characteristic from HAP-NodeJS.
+`Service` | | function | HomeKit service from HAP-NodeJS.
+`name` | Y | string | Object name. <br>Any message written by `error()`, `warning()`, `info()`, or `debug()` is prepended with _name_.
+`platform` | | function | Platform plugin from `LibPlatform`.
 
 ### Methods
 `LibObject` provides the following public methods:
