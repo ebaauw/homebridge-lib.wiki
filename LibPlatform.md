@@ -14,8 +14,8 @@ Method | Parameters | Modifier | Description
 ------ | --------- | --- | -----------
 `configureAccessory()` | `accessory` | final | Called by homebridge to restore an accessory from persistent storage.
 `constructor()` | `log`, `configJson`, `homebridge` | abstract | Called by homebridge to initialise the plugin.
-`createCharacteristic()` | `name`, `uuid`, `props` | final | Create custom HomeKit characteristic.
-`createService()` | `name`, `uuid`, `characteristics`, optionalCharacteristics` | Create custom HomeKit service.
+`createCharacteristic()` | `name`, `uuid`, `props` | final `static` | Create custom HomeKit characteristic.
+`createService()` | `name`, `uuid`, `characteristics`, `optionalCharacteristics` | final `static` | Create custom HomeKit service.
 `debug()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `error()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `getName()` | | | Inherited from [`LibObject`](LibObject).
