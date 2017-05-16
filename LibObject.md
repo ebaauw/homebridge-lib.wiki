@@ -19,7 +19,7 @@ Method | Parameters | Modifier | Description
 `info()` | `msg`, ... | final | Writes a formatted log message to homebridge's standard output.
 `msg()` | `msg`, ... | final | Returns a formatted message.
 `newError()` | `msg`, ... | final | Returns a newly created `Error`, initialised with a formatted message.
-`on()` | `event`, `callback` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+`on()` | `eventName`, `listener` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 `setName()` | `name` | | Sets the value of _name_ to `name`.
 `warning()` | `msg`, ... | final | Writes a formatted warning message to homebridge's standard error.
 
@@ -29,6 +29,6 @@ Method | Parameters | Modifier | Description
 
 Event | Parameters | Description
 ----- | ---------- | -----------
-`error` | `err` | 
+`error` | `err` | Writes the error to homebridge's standard error.
 
 `LibObject` does not emit any events.
