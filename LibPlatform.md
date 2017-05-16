@@ -11,6 +11,9 @@ Attribute | Type | Getter | Setter | Description
 
 Method | Parameters | Modifier | Description
 ------ | --------- | --- | -----------
+`configureAccessory()` | `accessory` | final | Called by home bridge to load an accessory from persistent storage.
+`constructor()` | `log`, `configJson`, `homebridge` | abstract | Called by homebridge to initialise the plugin.
+`loadPlatform()` | `homebridge`, `packageJson`, `name`, `platformConstructor` | final `static` | Called by home bridge (through `index.js`) to load the plugin.
 
 ### Events
 
@@ -18,8 +21,13 @@ Method | Parameters | Modifier | Description
 
 Event | Parameters | Description
 ----- | ---------- | -----------
+`didFinishLaunching` | | Emitted by homebridge when initialisation is done.
+`exit` | `status` | Emitted by NodeJS when exiting.
 
 `LibPlatform` emits the following events:
 
 Event | Parameters | Description
 ----- | ---------- | -----------
+`heartbeat` | `beat` | Emitted every second.
+`upnpDeviceAlive | `address`, `response` | Emitted when a new UPnP device is found by the UPnP listener.
+`upnpDeviceFound | `address`, `response` | Emitted when a new UPnP device is found by UPnP search.
