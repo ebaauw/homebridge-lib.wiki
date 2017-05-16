@@ -5,8 +5,8 @@
 
 Property | Type | Description
 -------- | ---- | -----------
-`Characteristic` | | HAP-NodeJS Characteristic.
-`Service` | | HAP-NodeJS Service.
+`Characteristic` | function | HAP-NodeJS Characteristic.
+`Service` | function | HAP-NodeJS Service.
 `name` | string | Object name. <br>Any message written by `error()`, `warning()`, `info()`, or `debug()` is prepended with _name_.
 
 ### Methods
