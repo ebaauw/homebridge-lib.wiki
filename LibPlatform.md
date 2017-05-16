@@ -5,7 +5,7 @@
 
 Attribute | Type | Getter | Setter | Description
 --------- | ---- | ------ | ------ | -----------
-_name_ | string | `getName()` | `constructor()` <br>`setName()` | Platform name, typically left blank. <br>Inherited from [`LibObject`](LibObject).
+_name_ | string | `getName()` | `constructor()` <br>`setName()` | Typically left blank. <br>Inherited from [`LibObject`](LibObject).
 
 ### Methods
 `LibPlatform` provides the following public methods:
@@ -14,15 +14,15 @@ Method | Parameters | Modifier | Description
 ------ | --------- | --- | -----------
 `configureAccessory()` | `accessory` | final | Called by home bridge to load an accessory from persistent storage.
 `constructor()` | `log`, `configJson`, `homebridge` | abstract | Called by homebridge to initialise the plugin.
-`debug()` | `msg`, ... | final | Inherited from `LibObject`.
-`error()` | `msg`, ... | final | Inherited from `LibObject`.
-`getName()` | | | Inherited from `LibObject`.
-`info()` | `msg`, ... | final | Writes a formatted log message to homebridge's standard output.
+`debug()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
+`error()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
+`getName()` | | | Inherited from [`LibObject`](LibObject).
+`info()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `loadPlatform()` | `homebridge`, `packageJson`, `name`, `platformConstructor` | final `static` | Called by home bridge (through `index.js`) to load the plugin.
-`msg()` | `msg`, ... | final | Returns a formatted message.
-`newError()` | `msg`, ... | final | Returns a newly created `Error`, initialised with a formatted message.
-`setName()` | `name` | | Sets the value of _name_ to `name`.
-`warning()` | `msg`, ... | final | Writes a formatted warning message to homebridge's standard error.
+`msg()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
+`newError()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
+`setName()` | `name` | |Inherited from [`LibObject`](LibObject).
+`warning()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 
 ### Events
 
