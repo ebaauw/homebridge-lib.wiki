@@ -9,7 +9,7 @@ Property | Set | Type | Description
 `Characteristic` | | class | Alias for `Characteristic` from HAP-NodeJS.
 `Service` | | class | Alias for `Service` from HAP-NodeJS.
 `name` | Y | string | Object name. <br>Any message written by `error()`, `warning()`, `info()`, or `debug()` is prepended with _name_.
-`platform` | | object | Platform plugin from `LibPlatform`.
+`platform` | | object | `LibPlatform` instance to which this object belongs.
 
 ### Methods
 `LibObject` provides the following public methods:
