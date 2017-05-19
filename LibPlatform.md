@@ -37,7 +37,7 @@ Method | Parameters | Modifier | Description
 Event | Parameters | Description
 ----- | ---------- | -----------
 `didFinishLaunching` | | Emitted by homebridge when initialisation is done.
-`onError` | `error` | Inherited from [`LibObject`](LibObject).
+`error` | `error` | Inherited from [`LibObject`](LibObject).
 `exit` | `status` | Emitted by NodeJS when exiting.
 `uncaughtException` | `error` | Emitted by NodeJS.
 
