@@ -1,17 +1,22 @@
 `LibAccessory` is an abstract superclass that handles the interaction with a homebridge `PlatformAccessory` for a homebridge dynamic platform plugin.  The plugin creates a (final) subclass of `LibAccessory` per device type to be exposed to HomeKit, extending each subclass to handle the interaction with the device.
 
+### Properties
+`LibPlatform ` provides the following properties:
+
+Property | Set | Type | Description
+-------- | --- | ---- | -----------
+`Accessory` | | function | Inherited from [`LibObject`](LibObject).
+`Characteristic` | | function | Inherited from [`LibObject`](LibObject).
+`Service` | | function | Inherited from [`LibObject`](LibObject).
+`context` | Y | object | Accessory context.  Persisted across homebridge sessions.
+`id` | Y | string | Accessory unique ID.  Exposed as `Serial Number` in the `Accessory Information` service.  The homebridge-lib library uses this to identify the accessory.  The HomeKit accessory UUID is based on this.  It's value must remain constant over time, so use device serial number or or mac address.
+`manufacturer` | | string | Accessory manufacturer.  Exposed as `Manufacturer` in the `Accessory Information` service.
+`model` | | string | Accessory model.  Exposed as `Model` in the Accessory Information service.
+`name` | Y | string | Accessory name. <br>Inherited from [`LibObject`](LibObject).
+`platform` | | function | `LibPlatform` instance to which this accessory belongs. <br>Inherited from [`LibObject`](LibObject).
+
 ### Attributes
 `LibAccessory` provides the following attributes:
-
-Attribute | Type | Getter | Setter | Description
---------- | ---- | ------ | ------ | -----------
-`config` | object | `getConfig()` | `setConfig()` | Accessory configuration.  Persisted across homebridge sessions.
-`id` | string | `getID()` | `constructor()` | Accessory unique ID.  Exposed as `Serial Number` in the `Accessory Information` service.  The homebridge-lib library uses this to identify the accessory.  The HomeKit accessory UUID is based on this.  It's value must remain constant over time, so use device serial number or or mac address.
-`manufacturer` | string | `getManufacturer()` | `constructor()` | Accessory manufacturer.  Exposed as `Manufacturer` in the `Accessory Information` service.
-`model` | string | `getModel()` | `constructor()` | Accessory model.  Exposed as `Model` in the Accessory Information service.
-`name` | string | `getName()` | `constructor()` <br>`setName()` | Accessory name.  Exposed as `Name` in the `Accessory Information` service.
-
-Any attributes starting with `_` are private to homebridge-lib.  A plugin must not use these.
 
 ### Methods
 `LibAccessory` provides the following public methods:
