@@ -5,11 +5,11 @@
 
 Property | Set | Type | Description
 -------- | --- | ---- | -----------
-`Accessory` | | function | Alias for `PlatformAccessory` from homebridge.
-`Characteristic` | | function | Alias for `Characteristic` from HAP-NodeJS.
-`Service` | | function | Alias for `Service` from HAP-NodeJS.
+`Accessory` | | class | Alias for `PlatformAccessory` from homebridge.
+`Characteristic` | | class | Alias for `Characteristic` from HAP-NodeJS.
+`Service` | | class | Alias for `Service` from HAP-NodeJS.
 `name` | Y | string | Object name. <br>Any message written by `error()`, `warning()`, `info()`, or `debug()` is prepended with _name_.
-`platform` | | function | Platform plugin from `LibPlatform`.
+`platform` | | object | Platform plugin from `LibPlatform`.
 
 ### Methods
 `LibObject` provides the following public methods:
