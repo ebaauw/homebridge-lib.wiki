@@ -1,7 +1,7 @@
 `LibAccessory` is an abstract superclass that handles the interaction with a homebridge `PlatformAccessory` for a homebridge dynamic platform plugin.  The plugin creates a (final) subclass of `LibAccessory` per device type to be exposed to HomeKit, extending each subclass to handle the interaction with the device.
 
 ### Properties
-`LibPlatform ` provides the following properties:
+`LibAccessory` provides the following properties:
 
 Property | Set | Type | Description
 -------- | --- | ---- | -----------
@@ -15,29 +15,33 @@ Property | Set | Type | Description
 `name` | Y | string | Accessory name. <br>Inherited from [`LibObject`](LibObject).
 `platform` | | function | `LibPlatform` instance to which this accessory belongs. <br>Inherited from [`LibObject`](LibObject).
 
-### Attributes
-`LibAccessory` provides the following attributes:
-
 ### Methods
 `LibAccessory` provides the following public methods:
 
 Method | Parameters | Modifier | Description
 ------ | --------- | --- | -----------
-`constructor()` | `platform`, `context` | abstract | Initialise an instance of `LibAccessory` for `LibPlatform` `platform` and an accessory specified by `context`.  If a `PlatformAccessory` for `context` was already created or loaded, it is linked to this `LibAccessory` instance.  Otherwise, a `PlatformAccessory` is created from `context`. <br>Extended from `LibObject`.
-`debug()` | `msg`, ... | final | Prints a `printf()`-style debug message, when homebridge was started with `-D`. <br>Inherited from `LibObject`.
-`error()` | `msg`, ... | final | Inherited from `LibObject`. <br>Prints a `printf()`-style error message.
-`getContext()` | `key` | final |
-`getID()` | | final | 
-`getManufacturer()` | | final | 
-`getModel()` | | final | 
-`getName()` | | final |
-`info()` | `msg`, ... | final | Inherited from `LibObject`. <br>Prints a `printf()`-style information message.
-`msg()` | `msg`, ... | final | Inherited from `LibObject`. <br>Returns a `printf()`-style message.
-`newError()` | `msg`, ... | final | Returns a newly created `Error`, initialised with a `printf()`-style message.
-`setContext()` | `key`, `value` | final | 
-`setName()` | `name` | final | Inherited from `libObject`. <br>Sets `name` attribute.
-`warning()` | `msg`, ... | final | Inherited from `LibObject`.  <br>Prints a `printf()`-style warning message.
+`constructor()` | `platform`, `context` | abstract | Initialise an instance of `LibAccessory` for `LibPlatform` `platform` and an accessory specified by `context`.  If a `PlatformAccessory` for `context` was already created or loaded, it is linked to this `LibAccessory` instance.  Otherwise, a `PlatformAccessory` is created from `context`. <br>Extended from [`LibObject`](LibObject).
+`debug()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
+`error()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
+`info()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
+`msg()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
+`newError()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
+`warning()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 
-Note that the javascript doesn't support `final` nor `abstract`.  A plugin may not overwrite any method listed as _final_ and must extend all methods listed as _abstract_.  Methods listed as neither final nor abstract may be extended.  Note that the extended method must call `super()` before referring to `this`.
 
-Any methods starting with `_` are private to homebridge-lib.  A plugin must not use these.
+### Events
+
+`LibAccessory` handles the following events:
+
+Event | Parameters | Description
+----- | ---------- | -----------
+`error` | `error` | Inherited from [`LibObject`](LibObject).
+`identify` | `paired`, `callback` | Emitted by homebridge when a HomeKit app issues `Identify` of the accessory.
+
+`LibAccessory` emits the following events:
+
+Event | Parameters | Description
+----- | ---------- | -----------
+`heartbeat` | `beat` | Emitted every second.
+`upnpDeviceAlive` | `address`, `response` | Emitted when a new UPnP device is found by the UPnP listener.
+`upnpDeviceFound` | `address`, `response` | Emitted when a new UPnP device is found by UPnP search.
