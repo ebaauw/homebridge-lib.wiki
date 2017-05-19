@@ -18,8 +18,8 @@ Method | Parameters | Modifier | Description
 ------ | --------- | --- | -----------
 `configureAccessory()` | `accessory` | final | Called by homebridge to restore an accessory from persistent storage.
 `constructor()` | `log`, `configJson`, `homebridge` | abstract | Called by homebridge to initialise the plugin.
-`static createCharacteristic()` | `name`, `uuid`, `props` | final | Create custom HomeKit characteristic.
-`static createService()` | `name`, `uuid`, `characteristics`, `optionalCharacteristics` | final | Create custom HomeKit service.
+`static createCharacteristic()` | `name`, `uuid`, `props` | final | Create a custom HomeKit characteristic.
+`static createService()` | `name`, `uuid`, `characteristics`, `optionalCharacteristics` | final | Create a custom HomeKit service.
 `debug()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `error()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `info()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
@@ -27,6 +27,7 @@ Method | Parameters | Modifier | Description
 `msg()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `newError()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `on()` | `eventName`, `listener` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+`onExit()` | `status` | | Called just before NodeJS exits.
 `warning()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 
 ### Events
@@ -36,9 +37,9 @@ Method | Parameters | Modifier | Description
 Event | Parameters | Description
 ----- | ---------- | -----------
 `didFinishLaunching` | | Emitted by homebridge when initialisation is done.
-`error` | `err` | Inherited from [`LibObject`](LibObject).
+`onError` | `error` | Inherited from [`LibObject`](LibObject).
 `exit` | `status` | Emitted by NodeJS when exiting.
-`uncaughtException` | `err` | Emitted by NodeJS.
+`uncaughtException` | `error` | Emitted by NodeJS.
 
 `LibPlatform` emits the following events:
 
