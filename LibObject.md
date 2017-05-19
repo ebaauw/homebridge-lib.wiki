@@ -5,9 +5,9 @@
 
 Property | Set | Type | Description
 -------- | --- | ---- | -----------
-`Accessory` | | function | Platform accessory from homebridge.
-`Characteristic` | | function | HomeKit characteristic from HAP-NodeJS.
-`Service` | | function | HomeKit service from HAP-NodeJS.
+`Accessory` | | function | Alias for `PlatformAccessory` from homebridge.
+`Characteristic` | | function | Alias for `Characteristic` from HAP-NodeJS.
+`Service` | | function | Alias for `Service` from HAP-NodeJS.
 `name` | Y | string | Object name. <br>Any message written by `error()`, `warning()`, `info()`, or `debug()` is prepended with _name_.
 `platform` | | function | Platform plugin from `LibPlatform`.
 
@@ -31,6 +31,6 @@ Method | Parameters | Modifier | Description
 
 Event | Parameters | Description
 ----- | ---------- | -----------
-`error` | `err` | Writes the error to homebridge's standard error.
+`error` | `error` | Writes the error to homebridge's standard error.
 
 `LibObject` does not emit any events.
