@@ -14,7 +14,7 @@ Property | Set | Type | Description
 `name` | Y | string | Left empty. <br>Inherited from [`LibObject`](LibObject).
 `platform` | | `LibPlatform` | Reference to `this`. <br>Inherited from [`LibObject`](LibObject).
 
-A subclass of `LibPlatform` would access these properties through `this.`_property_.
+A subclass of `LibPlatform` may access these properties through `this.`_property_.
 
 ### Methods
 `LibPlatform` provides the following public methods to a plugin:
@@ -33,7 +33,7 @@ Method | Parameters | Modifier | Description
 `onExit()` | `status` | | Called just before NodeJS exits.
 `warning()` | `message `, ... | final | Inherited from [`LibObject`](LibObject).
 
-A subclass of `LibPlatform` would call these methods through `this.`_method_`()`.  Abstract methods must be extended by the subclass.  Final methods may not be extended.  Any extended method invoke `super.`_method_`()` before doing anything else.
+A subclass of `LibPlatform` may call these methods through `this.`_method_`()`.  Abstract methods must be extended by the subclass.  Final methods must not be extended.  An extended method must invoke `super.`_method_`()` before doing anything else.
 
 ### Events
 `LibPlatform` emits the following events to a plugin:
@@ -45,7 +45,7 @@ Event | Parameters | Description
 `upnpDeviceAlive` | `address`, `message` | Emitted when a new UPnP device is found by the UPnP listener.
 `upnpDeviceFound` | `address`, `response` | Emitted when a new UPnP device is found by UPnP search.
 
-A subclass of `LibPlatform` would implement listeners for these events, though `this.on()`.
+A subclass of `LibPlatform` may implement listeners for these events, though `this.on()`.
 
 ## Homebridge
 `LibPlatform` uses the following methods and events to interact with homebridge.
