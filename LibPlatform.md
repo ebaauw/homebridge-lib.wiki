@@ -36,6 +36,7 @@ Method | Parameters | Modifier | Description
 A subclass of `LibPlatform` may call these methods through `this.`_method_`()`.  Abstract methods must be extended by the subclass.  Final methods must not be extended.  An extended method must invoke `super.`_method_`()` before doing anything else.
 
 #### `createCharacteristic()`
+Adds a customer HomeKit characteristic, `Characteristic[id]` to HAP-NodeJS's `Characteristic`.
 ```javascript
 static createCharacteristic(id, uuid, props, name = id) { ... }
 ```
@@ -54,6 +55,19 @@ return value | -- | None.
 `props.perms` | array of string | Characteristic permissions.  See [`Characteristic.Perms`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js#L89).
 `name` | string | The name for the custom characteristics, as displayed in HomeKit apps.
 
+```javascript
+  LibPlatform.createCharacteristic(
+    'Heartrate', '00000024-0000-1000-8000-656261617577', {
+      format: Characteristic.Formats.INT,
+      unit: Characteristic.Units.SECONDS,
+      minValue: 1,
+      maxValue: 30,
+      stepValue: 1,
+      perms: [Characteristic.Perms.READ, Characteristic.Perms.NOTIFY,
+              Characteristic.Perms.WRITE]
+    }
+  );
+```
 
 ### Events
 `LibPlatform` emits the following events to a plugin:
