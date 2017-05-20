@@ -43,6 +43,13 @@ return value | -- | None.
 `id` | string | The ID for the custom characteristic.  The characteristic is stored as `Characteristic[id]`.
 `uuid` | string | The UUID for the custom characteristic.
 `props` | object | The properties for the custom characteristic.
+`props.format` | string | Format of the characteristic value.  See [`Characteristic.Formats`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js#L63).
+`props.unit` | string | Unit of the characteristic value.  See [`Characteristic.Units`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js#L79).
+`props.maxValue` | number | Maximum allows value for the characteristic.
+`props.minValue` | number | Minimum allowed value for the characteristic.
+`props.minStep` | number | Step value for the characteristic.
+`props.validValues` | array | Valid values for the characteristic.
+`props.perms` | array of string | Characteristic permissions.  See [`Characteristic.Perms`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js#L89).
 `name` | string | The name for the custom characteristics, as displayed in HomeKit apps.
 
 
