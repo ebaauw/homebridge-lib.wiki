@@ -8,9 +8,9 @@
 
 Property | Set | Type | Description
 -------- | --- | ---- | -----------
-`Accessory` | | class | [`Accessory`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js) from [HAP-NojeJS](https://github.com/KhaosT/HAP-NodeJS).  Inherited through [`LibObject`](LibObject).
-`Characteristic` | | class | Inherited from [`LibObject`](LibObject).
-`Service` | | class | Inherited from [`LibObject`](LibObject).
+`Accessory` | | class | [`Accessory`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS). <br>Inherited through [`LibObject`](LibObject).
+`Characteristic` | | class | [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS). <br>Inherited through [`LibObject`](LibObject).
+`Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS). <br>Inherited through [`LibObject`](LibObject).
 `name` | Y | string | Left empty. <br>Inherited from [`LibObject`](LibObject).
 `platform` | | function | Reference to `this`. <br>Inherited from [`LibObject`](LibObject).
 
@@ -63,4 +63,3 @@ Event | Parameters | Description
 `didFinishLaunching` | | Emitted by homebridge when initialisation is done.
 `exit` | `status` | Emitted by NodeJS when exiting.
 `uncaughtException` | `error` | Emitted by NodeJS.
-
