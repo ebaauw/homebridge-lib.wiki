@@ -37,6 +37,14 @@ A subclass of `LibPlatform` may call these methods through `this.`_method_`()`. 
 
 #### `static createCharacteristic(id, uuid, props, name = id)`
 
+Parameter | Type | Description
+--------- | ---- | -----------
+return value | -- | None.
+`id` | string | The ID for the custom characteristic.  The characteristic is stored as `Characteristic[id]`.
+`uuid` | string | The UUID for the custom characteristic.
+`props` | object | The properties for the custom characteristic.
+`name` | string | The name for the custom characteristics, as displayed in HomeKit apps.
+
 
 ### Events
 `LibPlatform` emits the following events to a plugin:
