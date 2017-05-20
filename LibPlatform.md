@@ -12,7 +12,7 @@ Property | Set | Type | Description
 `Characteristic` | | class | [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS). <br>Inherited through [`LibObject`](LibObject).
 `Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS). <br>Inherited through [`LibObject`](LibObject).
 `name` | Y | string | Left empty. <br>Inherited from [`LibObject`](LibObject).
-`platform` | | function | Reference to `this`. <br>Inherited from [`LibObject`](LibObject).
+`platform` | | `LibPlatform` | Reference to `this`. <br>Inherited from [`LibObject`](LibObject).
 
 ### Methods
 `LibPlatform` provides the following public methods to a plugin:
