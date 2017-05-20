@@ -1,4 +1,4 @@
-`LibPlatform` is an abstract superclass that handles the interaction with homebridge for a dynamic platform plugin.  An actual homebridge plugin creates a (final) subclass of `LibPlatform`, extending it to discover the devices to be exposed to HomeKit.
+`LibPlatform` is an abstract superclass that handles the interaction with homebridge for a dynamic platform plugin.  An actual homebridge platform plugin creates a (final) subclass of `LibPlatform`, extending it to discover the devices to be exposed to HomeKit.
 
 ## Plug-in Interface
 `LibPlatform` provides the properties, methods, and events described in this section to a plugin.
@@ -56,8 +56,8 @@ A subclass of `LibPlatform` may implement listeners for these events, though `th
 Method | Parameters | Modifier | Description
 ------ | --------- | --- | -----------
 `configureAccessory()` | `accessory` | final | Called by homebridge to restore an accessory from persistent storage.
-`constructor()` | `log`, `config`, `homebridge` | abstract | Called by homebridge to initialise the plugin.
-`static loadPlatform()` | `homebridge`, `pkg`, `name`, `Platform` | final | Called by homebridge (through `index.js`) to load the plugin.
+`constructor()` | `log`, `config`, `homebridge` | abstract | Called by homebridge to initialise the platform plugin.
+`static loadPlatform()` | `homebridge`, `pkg`, `name`, `Platform` | final | Called by homebridge (through `index.js`) to load the platform plugin.
 
 ### Events
 `LibPlatform` handles the following events from homebridge (and NodeJS):
