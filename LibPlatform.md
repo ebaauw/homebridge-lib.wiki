@@ -37,6 +37,9 @@ A subclass of `LibPlatform` may call these methods through `this.`_method_`()`. 
 
 #### `static createCharacteristic(id, uuid, props, name = id)`
 
+```javascript
+static createCharacteristic(id, uuid, props, name = id) { ... }
+```
 Parameter | Type | Description
 --------- | ---- | -----------
 return value | -- | None.
