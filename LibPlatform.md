@@ -14,7 +14,7 @@ Property | Set | Type | Description
 `name` | Y | string | Left empty. <br>Inherited from [`LibObject`](LibObject).
 `platform` | | `LibPlatform` | Reference to `this`. <br>Inherited from [`LibObject`](LibObject).
 
-A subclass of `LibPlatform` would access these properties through `this`.
+A subclass of `LibPlatform` would access these properties through `this.`_property_.
 
 ### Methods
 `LibPlatform` provides the following public methods to a plugin:
