@@ -18,6 +18,7 @@ Method | Parameters | Modifier | Description
 ------ | --------- | --- | -----------
 `constructor()` | `platform`, `name` | abstract | Initialises an instance of `LibObject` for `platform` and with `name`.
 `debug()` | `msg`, ... | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
+`emit()` | `eventName`, ... | final | Emits an event, catching any errors. <br>Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 `error()` | `msg`, ... | final | Writes a formatted error message to homebridge's standard error.
 `info()` | `msg`, ... | final | Writes a formatted log message to homebridge's standard output.
 `msg()` | `msg`, ... | final | Returns a formatted message.
