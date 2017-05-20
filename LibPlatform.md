@@ -1,7 +1,7 @@
 `LibPlatform` is an abstract superclass that handles the interaction with homebridge for a dynamic platform plugin.  An actual homebridge plugin creates a (final) subclass of `LibPlatform`, extending it to discover the devices to be exposed to HomeKit.
 
 ## Plug-in Interface
-`LibPlatform` provides the following properties, methods, and events to a plugin.
+`LibPlatform` provides the properties, methods, and events described in this section to a plugin.
 
 ### Properties
 `LibPlatform ` provides the following public properties to a plugin:
@@ -13,6 +13,8 @@ Property | Set | Type | Description
 `Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS). <br>Inherited through [`LibObject`](LibObject).
 `name` | Y | string | Left empty. <br>Inherited from [`LibObject`](LibObject).
 `platform` | | `LibPlatform` | Reference to `this`. <br>Inherited from [`LibObject`](LibObject).
+
+A subclass of `LibPlatform` would access these properties through `this`.
 
 ### Methods
 `LibPlatform` provides the following public methods to a plugin:
@@ -31,6 +33,8 @@ Method | Parameters | Modifier | Description
 `onExit()` | `status` | | Called just before NodeJS exits.
 `warning()` | `message `, ... | final | Inherited from [`LibObject`](LibObject).
 
+A subclass of `LibPlatform` would call these methods through `this`.  Abstract methods must be extended by the subclass.  Final methods may not be extended.  Any extended method invoke `super` before doing anything else.
+
 ### Events
 `LibPlatform` emits the following events to a plugin:
 
@@ -38,13 +42,13 @@ Event | Parameters | Description
 ----- | ---------- | -----------
 `accessoryRestored` | `context` | Emitted when an accessory has been restored from persistent storage.
 `heartbeat` | `beat` | Emitted every second.
-`upnpDeviceAlive` | `address`, `response` | Emitted when a new UPnP device is found by the UPnP listener.
+`upnpDeviceAlive` | `address`, `message` | Emitted when a new UPnP device is found by the UPnP listener.
 `upnpDeviceFound` | `address`, `response` | Emitted when a new UPnP device is found by UPnP search.
 
-A subclass of `LibPlatform` would implement listeners for these events, 
+A subclass of `LibPlatform` would implement listeners for these events, though `this.on()`.
 
 ## Homebridge
-`LibPlatform` provides the following properties, methods, and events to a plugin.
+`LibPlatform` uses the following methods and events to interact with homebridge.
 
 ### Methods
 `LibPlatform` provides the following public methods to homebridge:
@@ -56,7 +60,7 @@ Method | Parameters | Modifier | Description
 `static loadPlatform()` | `homebridge`, `pkg`, `name`, `Platform` | final | Called by homebridge (through `index.js`) to load the plugin.
 
 ### Events
-`LibPlatform` handles the interaction with homebridge (and NodeJS) through the following methids:
+`LibPlatform` handles the following events from homebridge (and NodeJS):
 
 Event | Parameters | Description
 ----- | ---------- | -----------
