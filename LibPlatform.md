@@ -35,8 +35,7 @@ Method | Parameters | Modifier | Description
 
 A subclass of `LibPlatform` may call these methods through `this.`_method_`()`.  Abstract methods must be extended by the subclass.  Final methods must not be extended.  An extended method must invoke `super.`_method_`()` before doing anything else.
 
-#### `static createCharacteristic(id, uuid, props, name = id)`
-
+#### `createCharacteristic()`
 ```javascript
 static createCharacteristic(id, uuid, props, name = id) { ... }
 ```
