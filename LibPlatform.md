@@ -33,7 +33,7 @@ Method | Parameters | Modifier | Description
 `onExit()` | `status` | | Called just before NodeJS exits.
 `warning()` | `message `, ... | final | Inherited from [`LibObject`](LibObject).
 
-A subclass of `LibPlatform` would call these methods through `this`.  Abstract methods must be extended by the subclass.  Final methods may not be extended.  Any extended method invoke `super` before doing anything else.
+A subclass of `LibPlatform` would call these methods through `this.`_method_`()`.  Abstract methods must be extended by the subclass.  Final methods may not be extended.  Any extended method invoke `super.`_method_`()` before doing anything else.
 
 ### Events
 `LibPlatform` emits the following events to a plugin:
