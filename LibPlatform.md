@@ -1,50 +1,66 @@
 `LibPlatform` is an abstract superclass that handles the interaction with homebridge for a dynamic platform plugin.  An actual homebridge plugin creates a (final) subclass of `LibPlatform`, extending it to discover the devices to be exposed to HomeKit.
 
+## Plug-in Interface
+`LibPlatform` provides the following properties, methods, and events to a plugin.
+
 ### Properties
-`LibPlatform ` provides the following properties:
+`LibPlatform ` provides the following public properties to a plugin:
 
 Property | Set | Type | Description
 -------- | --- | ---- | -----------
-`Accessory` | | function | Inherited from [`LibObject`](LibObject).
-`Characteristic` | | function | Inherited from [`LibObject`](LibObject).
-`Service` | | function | Inherited from [`LibObject`](LibObject).
-`name` | Y | string | Typically left empty. <br>Inherited from [`LibObject`](LibObject).
+`Accessory` | | class | [`Accessory`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js) from [HAP-NojeJS](https://github.com/KhaosT/HAP-NodeJS).  Inherited through [`LibObject`](LibObject).
+`Characteristic` | | class | Inherited from [`LibObject`](LibObject).
+`Service` | | class | Inherited from [`LibObject`](LibObject).
+`name` | Y | string | Left empty. <br>Inherited from [`LibObject`](LibObject).
 `platform` | | function | Reference to `this`. <br>Inherited from [`LibObject`](LibObject).
 
 ### Methods
-`LibPlatform` provides the following public methods:
+`LibPlatform` provides the following public methods to a plugin:
+
+Method | Parameters | Modifier | Description
+------ | --------- | --- | -----------
+`static createCharacteristic()` | `id`, `uuid`, `props`, `name` | final | Create a custom `Characteristic`.  `name` is optional and defaults to `id`.
+`static createService()` | `id`, `uuid`, `characteristics`, `optionalCharacteristics` | final | Create a custom `Service`.
+`debug()` | `message`, ... | final | Inherited from [`LibObject`](LibObject).
+`emit()` | `eventName`, ... | final | Inherited from [`LibObject`](LibObject).
+`error()` | `message `, ... | final | Inherited from [`LibObject`](LibObject).
+`info()` | `message `, ... | final | Inherited from [`LibObject`](LibObject).
+`msg()` | `message `, ... | final | Inherited from [`LibObject`](LibObject).
+`newError()` | `message `, ... | final | Inherited from [`LibObject`](LibObject).
+`on()` | `eventName`, `listener` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+`onExit()` | `status` | | Called just before NodeJS exits.
+`warning()` | `message `, ... | final | Inherited from [`LibObject`](LibObject).
+
+### Events
+`LibPlatform` emits the following events to a plugin:
+
+Event | Parameters | Description
+----- | ---------- | -----------
+`accessoryRestored` | `context` | Emitted when an accessory has been restored from persistent storage.
+`heartbeat` | `beat` | Emitted every second.
+`upnpDeviceAlive` | `address`, `response` | Emitted when a new UPnP device is found by the UPnP listener.
+`upnpDeviceFound` | `address`, `response` | Emitted when a new UPnP device is found by UPnP search.
+
+A subclass of `LibPlatform` would implement listeners for these events, 
+
+## Homebridge
+`LibPlatform` provides the following properties, methods, and events to a plugin.
+
+### Methods
+`LibPlatform` provides the following public methods to homebridge:
 
 Method | Parameters | Modifier | Description
 ------ | --------- | --- | -----------
 `configureAccessory()` | `accessory` | final | Called by homebridge to restore an accessory from persistent storage.
-`constructor()` | `log`, `configJson`, `homebridge` | abstract | Called by homebridge to initialise the plugin.
-`static createCharacteristic()` | `name`, `uuid`, `props` | final | Create a custom HomeKit characteristic.
-`static createService()` | `name`, `uuid`, `characteristics`, `optionalCharacteristics` | final | Create a custom HomeKit service.
-`debug()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
-`error()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
-`info()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
-`static loadPlatform()` | `homebridge`, `packageJson`, `name`, `platformConstructor` | final | Called by homebridge (through `index.js`) to load the plugin.
-`msg()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
-`newError()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
-`on()` | `eventName`, `listener` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
-`onExit()` | `status` | | Called just before NodeJS exits.
-`warning()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
+`constructor()` | `log`, `config`, `homebridge` | abstract | Called by homebridge to initialise the plugin.
+`static loadPlatform()` | `homebridge`, `pkg`, `name`, `Platform` | final | Called by homebridge (through `index.js`) to load the plugin.
 
 ### Events
-
-`LibPlatform` handles the following events:
+`LibPlatform` handles the interaction with homebridge (and NodeJS) through the following methids:
 
 Event | Parameters | Description
 ----- | ---------- | -----------
 `didFinishLaunching` | | Emitted by homebridge when initialisation is done.
-`error` | `error` | Inherited from [`LibObject`](LibObject).
 `exit` | `status` | Emitted by NodeJS when exiting.
 `uncaughtException` | `error` | Emitted by NodeJS.
 
-`LibPlatform` emits the following events:
-
-Event | Parameters | Description
------ | ---------- | -----------
-`heartbeat` | `beat` | Emitted every second.
-`upnpDeviceAlive` | `address`, `response` | Emitted when a new UPnP device is found by the UPnP listener.
-`upnpDeviceFound` | `address`, `response` | Emitted when a new UPnP device is found by UPnP search.
