@@ -1,4 +1,4 @@
-`LibObject` is an abstract superclass that serves as a base class for all homebridge-lib classes.  It provides basic functionality for logging and error handling, common to [`LibPlatform`](./LibPlatform), [`LibAccessory`](./LibAccessory), [`LibService`](./LibService), and [`LibCharacteristic`](./LibCharacteristic).
+`LibObject` is an abstract superclass that serves as a base class for the other homebridge-lib classes.  It provides basic functionality for logging and error handling, common to [`LibPlatform`](./LibPlatform), [`LibAccessory`](./LibAccessory), [`LibService`](./LibService), and [`LibCharacteristic`](./LibCharacteristic).
 
 `LibObject` extends [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 
