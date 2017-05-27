@@ -64,7 +64,7 @@ Parameter | Type | Description
 `optionalCharacteristics` | array of `Characteristic` classes | The optional characteristics for the custom service.
 
 ### Events
-`LibPlatform` emits the following events to a plugin:
+`LibPlatform` emits the following events:
 
 Event | Description
 ----- | -----------
