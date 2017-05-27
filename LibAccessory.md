@@ -1,7 +1,7 @@
 `LibAccessory` is an abstract superclass that handles the interaction with a homebridge `PlatformAccessory` for a homebridge dynamic platform plugin.  An actual homebridge platform plugin creates, per device type to be exposed to HomeKit, a (final) subclass of `LibAccessory`, extending it to handle the interaction with the device.
 
 ## Plugin Interface
-`LibPlatform` provides the properties, methods, and events described in this section.
+This section describes the public properties, methods, and events `LibAccessory` exposes to an actual homebridge platform plugin.
 
 ### Properties
 `LibAccessory` provides the following public properties:
@@ -21,7 +21,10 @@ Property | Set | Type | Description
 `platform` | | `LibPlatform` | Reference to the platform. <br>Inherited from [`LibObject`](LibObject).
 `software` | Y | string | Accessory software revision.  Exposed as `Software Revision` in the `Accessory Information` service.
 
+A subclass of `LibAccessory` may access these properties through `this.`_property_.
+
 ### Methods
+`LibPAccessory` provides the following public methods:
 
 Method | Parameters | Modifier | Description
 ------ | --------- | --- | -----------
@@ -35,6 +38,7 @@ Method | Parameters | Modifier | Description
 `on()` | `eventName`, `listener` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 `warning()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 
+A subclass of `LibAccessory` may call these methods through `this.`_method_`()`.  Abstract methods must be extended by the subclass.  Final methods must not be extended.  An extended method must invoke `super.`_method_`()` before doing anything else.
 
 ### Events
 
