@@ -18,7 +18,7 @@ Method | Modifier | Description
 ------ | -------- | -----------
 `constructor()` | abstract | Initialises an instance of `LibObject`.
 `debug()` | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
-`emit()` | Safely emits an event, catching any errors. <br>Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+`emit()` | final | Safely emits an event, catching any errors. <br>Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 `error()` | final | Writes a formatted error message to homebridge's standard error.
 `info()` | final | Writes a formatted log message to homebridge's standard output.
 `msg()` | final | Returns a formatted message.
@@ -41,17 +41,21 @@ return value | `LibObject` | Newly created `LibObject` instance.
 #### `debug()`
 Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
 ```javascript
-this.debug(msg, ...)
+this.debug(msg, ...args)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
-`msg, ...` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
+`msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
 
 #### `emit()`
 Safely emits an event, catching any errors.  Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 ```javascript
 this.emit(eventName, ...args);
 ```
+Parameter | Type | Description
+--------- | ---- | -----------
+`eventName` | string | Name of the event.'
+`...args` | | Arguments passed to event listeners.
 
 #### `error()`
 Writes a formatted error message to homebridge's standard error.
@@ -60,26 +64,35 @@ this.error(msg, ...args)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
-`msg` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
-`...args` | | Arguments
-
-#### `error()`
-Writes a formatted error message to homebridge's standard error.
-```javascript
-this.error(msg, ...)
-```
-Parameter | Type | Description
---------- | ---- | -----------
-`msg, ...` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
+`msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
 
 #### `info()`
 Writes a formatted log message to homebridge's standard output.
 ```javascript
-this.error(msg, ...)
+this.error(msg, ...args)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
-`msg, ...` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
+`msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
+
+#### `on()`
+Registers an event listener.  Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+```javascript
+this.on(eventName, listener);
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+`eventName` | string | Name of the event.'
+`listener` | function | Listener to be invoked when event is emitted.
+
+#### `warning()`
+Writes a formatted warning message to homebridge's standard error.
+```javascript
+this.warning(msg, ...args)
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+`msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
 
 ### Events
 
