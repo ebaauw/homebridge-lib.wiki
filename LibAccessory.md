@@ -51,10 +51,10 @@ Parameter | Type | Description
 `params.firmware` | string | (optional) Accessory firmware revision.  Stored in the `firmware` property.
 `params.hardware` | string | (optional) Accessory hardware revision.  Stored in the `hardware` property.
 `params.id` | string | Accessory unique ID.  Stored in the `id` property.
-`params.manufacturer` | Y | string | Accessory manufacturer.  Stored in the `manufacturer` property.
-`params.model` | Y | string | Accessory model.  Stored in the `model` property.
-`params.name` | Y | string | Accessory name.  Stored in the `name` property.
-`params.software` | Y | string | (optional) Accessory software revision.  Stored in the `software` property.
+`params.manufacturer` | string | Accessory manufacturer.  Stored in the `manufacturer` property.
+`params.model` | string | Accessory model.  Stored in the `model` property.
+`params.name` | string | Accessory name.  Stored in the `name` property.
+`params.software` | string | (optional) Accessory software revision.  Stored in the `software` property.
 
 ### Events
 
