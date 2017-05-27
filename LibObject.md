@@ -16,15 +16,15 @@ Property | Set | Type | Description
 
 Method | Modifier | Description
 ------ | -------- | -----------
-[`constructor()`]() | abstract | Initialises an instance of `LibObject`.
+[`constructor()`](#constructor) | abstract | Initialises an instance of `LibObject`.
 [`debug()`]() | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
-[`emit()`]() | final | Safely emits an event, catching any errors. <br>Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
-[`error()`]() | final | Writes a formatted error message to homebridge's standard error.
-[`info()`]() | final | Writes a formatted log message to homebridge's standard output.
-[`msg()`]() | final | Returns a formatted message.
-[`newError()`]() | final | Returns a newly created `Error`, initialised with a formatted message.
-[`on()`]() | final | Registers an event listener.  Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
-[`warning()`]() | final | Writes a formatted warning message to homebridge's standard error.
+[`emit()`](#emit) | final | Safely emits an event, catching any errors. <br>Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+[`error()`](#error) | final | Writes a formatted error message to homebridge's standard error.
+[`info()`](#info) | final | Writes a formatted log message to homebridge's standard output.
+[`msg()`](#msg) | final | Returns a formatted message.
+[`newError()`](#newError) | final | Returns a newly created `Error`, initialised with a formatted message.
+[`on()`](#on) | final | Registers an event listener.  Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+[`warning()`](#warning) | final | Writes a formatted warning message to homebridge's standard error.
 
 #### `constructor()`
 Initialises an instance of `LibObject`.
