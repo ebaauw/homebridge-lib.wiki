@@ -16,15 +16,15 @@ Property | Set | Type | Description
 
 Method | Modifier | Description
 ------ | -------- | -----------
-`constructor()` | abstract | Initialises an instance of `LibObject`.
-`debug()` | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
-`emit()` | final | Safely emits an event, catching any errors. <br>Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
-`error()` | final | Writes a formatted error message to homebridge's standard error.
-`info()` | final | Writes a formatted log message to homebridge's standard output.
-`msg()` | final | Returns a formatted message.
-`newError()` | final | Returns a newly created `Error`, initialised with a formatted message.
-`on()` | final | Registers an event listener.  Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
-`warning()` | final | Writes a formatted warning message to homebridge's standard error.
+[`constructor()`]() | abstract | Initialises an instance of `LibObject`.
+[`debug()`]() | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
+[`emit()`]() | final | Safely emits an event, catching any errors. <br>Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+[`error()`]() | final | Writes a formatted error message to homebridge's standard error.
+[`info()`]() | final | Writes a formatted log message to homebridge's standard output.
+[`msg()`]() | final | Returns a formatted message.
+[`newError()`]() | final | Returns a newly created `Error`, initialised with a formatted message.
+[`on()`]() | final | Registers an event listener.  Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+[`warning()`]() | final | Writes a formatted warning message to homebridge's standard error.
 
 #### `constructor()`
 Initialises an instance of `LibObject`.
@@ -73,6 +73,26 @@ this.error(msg, ...args)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
+`msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
+
+#### `msg()`
+Returns a formatted message.
+```javascript
+myMessage = this.msg(msg, ...args);
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+return value | string | Formatted message.
+`msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
+
+#### `newError()`
+Returns a newly created `Error`, initialised with a formatted message.
+```javascript
+myError = this.newError(msg, ...args);
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+return value | Error | Newly created `Error`.
 `msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
 
 #### `on()`
