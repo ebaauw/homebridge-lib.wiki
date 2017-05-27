@@ -45,7 +45,7 @@ Parameter | Type | Description
 `msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
 
 #### `emit()`
-Synchronously invokes any event listeners, catching any errors.  Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_emitter_emit_eventname_args).
+Safely emits an event, catching any errors.  Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_emitter_emit_eventname_args).
 ```javascript
 status = this.emit(eventName, ...args);
 ```
