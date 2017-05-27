@@ -34,9 +34,21 @@ obj = new LibObject(platform, config)
 Parameter | Type | Description
 --------- | ---- | -----------
 return value | `LibObject` | Newly created `LibObject` instance.
-`platform` | `LibPlatform` | Value for object's `platform` property.
-`config` | object | LibObject configuration.
-`config.name` | string | Initial value for object's `name` property.
+`platform` | `LibPlatform` | Reference to object's platform.  Stored in `platform` property.
+`params` | object | Object parameters.
+`params.name` | string | Object name.  Stored in `name` property.
+
+#### Error Messages
+
+```javascript
+this.error(msg, ...args)
+this.warning(msg, ...args)
+this.info(msg, ...args)
+this.debug(msg, ...args)
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+`msg` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
 
 ### Events
 
