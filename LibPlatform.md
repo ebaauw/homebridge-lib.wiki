@@ -29,26 +29,18 @@ Method | Modifier | Description
 [`info()`](LibObject#info) | final | Writes a formatted log message to homebridge's standard output.
 [`newError()`](LibObject#newerror) | final | Returns a newly created [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error), initialised with a formatted message.
 [`on()`](LibObject#on) | final | Registers an event listener.
+[`onExit()`](#onexit) |  | Called just before NodeJS exits.
 [`warning()`](LibObject#warning) | final | Writes a formatted warning message to homebridge's standard error.
 
-[`debug()`](LibObject#debug) | final | Inherited from [`LibObject`](LibObject).
-`emit()` | final | Inherited from [`LibObject`](LibObject).
-`error()` | final | Inherited from [`LibObject`](LibObject).
-`info()` | final | Inherited from [`LibObject`](LibObject).
-`newError()` | final | Inherited from [`LibObject`](LibObject).
-`on()` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
-`onExit()` | Called just before NodeJS exits.
-`warning()` | final | Inherited from [`LibObject`](LibObject).
-
 #### `createCharacteristic()`
-Adds a custom HomeKit characteristic, `Characteristic[id]` to HAP-NodeJS's `Characteristic`.
+Adds a custom HomeKit characteristic, `Characteristic[name]` to `Characteristic`.
 ```javascript
-static createCharacteristic(id, uuid, props, name = id)
+LibPlatform.createCharacteristic(name, uuid, props, displayName = name)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
 return value | -- | None.
-`id` | string | The ID for the custom characteristic.
+`name` | string | The name for the custom characteristic.
 `uuid` | string | The UUID for the custom characteristic.
 `props` | object | The properties for the custom characteristic.
 `props.format` | string | Format of the characteristic value.  See [`Characteristic.Formats`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js#L63).
@@ -58,17 +50,17 @@ return value | -- | None.
 `props.minStep` | number | Step value for the characteristic.
 `props.validValues` | array | Valid values for the characteristic.
 `props.perms` | array of string | Characteristic permissions.  See [`Characteristic.Perms`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js#L89).
-`name` | string | The name for the custom characteristics, as displayed in HomeKit apps.
+`displayName` | string | The name for the custom characteristics, as displayed in HomeKit apps.  Defaults to `id`.
 
 #### `createService()`
-Adds a custom HomeKit service, `Service[id]` to HAP-NodeJS's `Service`.
+Adds a custom HomeKit service, `Service[name]` to `Service`.
 ```javascript
-static createService(id, uuid, characteristics, optionalCharacteristics) { ... }
+LibPlatform.createService(id, uuid, characteristics, optionalCharacteristics)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
 return value | -- | None.
-`id` | string | The ID for the custom service.
+`name` | string | The name for the custom service.
 `uuid` | string | The UUID for the custom service.
 `characteristics` | array of `Characteristic` classes | The mandatory characteristics for the custom service.
 `optionalCharacteristics` | array of `Characteristic` classes | The optional characteristics for the custom service.
