@@ -1,0 +1,47 @@
+`LibService` is an abstract superclass that handles the interaction with homebridge for a dynamic platform plugin.  An actual homebridge platform plugin creates, per resource or endpoint type to be exposed to HomeKit, a (final) subclass of `LibService`, extending it to handle the interaction with the resource or endpoint.
+
+`LibService` extends [`LibObject`](LibObject), which extends [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+
+## Plugin Interface
+This section describes the public properties, methods, and events `LibService` exposes to an actual homebridge platform plugin.
+
+### Properties
+`LibService` provides the following public properties:
+
+Property | Set | Type | Description
+-------- | --- | ---- | -----------
+`Accessory` | | class | [`Accessory`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
+`Characteristic` | | class | [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
+`Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
+`name` | Y | string | Service name.
+`platform` | | `LibPlatform` | Reference to `this`.
+
+### Methods
+`LibService` provides the following public methods:
+
+Method | Modifier | Description
+------ | -------- | -----------
+[`constructor()`](#constructor) | abstract | Initialise an instance of `LibService`.
+[`debug()`](LibObject#debug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
+[`emit()`](LibObject#emit) | final | Safely emits an event, catching any errors.
+[`error()`](LibObject#error) | final | Writes a formatted error message to homebridge's standard error.
+[`info()`](LibObject#info) | final | Writes a formatted log message to homebridge's standard output.
+[`newError()`](LibObject#newerror) | final | Returns a newly created [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error), initialised with a formatted message.
+[`on()`](LibObject#on) | final | Registers an event listener.
+[`warning()`](LibObject#warning) | final | Writes a formatted warning message to homebridge's standard error.
+
+#### `constructor()`
+Initialise an instance of `LibService`.
+```javascript
+constructor(parent, params)
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+`parent` | [`LibAccessory`](LibAccessory) | Reference to the associated accessory delegate.
+`params` | object | Accessory parameters.
+`params.name` | string | Service name.  Stored in the `name` property.
+`params.serviceName` | string | Class name of the associated `Service`.
+`params.subtype` | string | Subtype of the associated `Service`.
+
+### Events
+`LibService` doesn't emit any events.
