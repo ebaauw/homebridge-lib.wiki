@@ -27,14 +27,13 @@ Method | Modifier | Description
 #### `constructor()`
 Initialises an instance of `LibObject`.
 ```javascript
-obj = new LibObject(platform, params)
+obj = new LibObject(platform, name)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
 return value | `LibObject` | Newly created `LibObject` instance.
 `platform` | [`LibPlatform`](./LibPlatform) | Reference to object's platform.  Stored in `platform` property.
-`params` | object | Object parameters.
-`params.name` | string | Object name.  Stored in `name` property.
+`name` | string | Object name.  Stored in `name` property.
 
 #### `debug()`
 Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
