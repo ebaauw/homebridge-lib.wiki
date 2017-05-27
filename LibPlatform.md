@@ -86,7 +86,7 @@ Emitted every second.
 
 Parameter | Type | Description
 --------- | ---- | -----------
-`beat` | integer | This sequence number for this heartbeat.
+`beat` | number | This sequence number for this heartbeat.
 
 #### `upnpDeviceAlive`
 Emitted when a new UPnP device is found by the UPnP listener.
