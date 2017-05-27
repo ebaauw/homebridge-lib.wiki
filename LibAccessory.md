@@ -13,7 +13,7 @@ Property | Set | Type | Description
 `Accessory` | | class | [`Accessory`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `Characteristic` | | class | [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
-`context` | | object | Accessory context.  Persisted across homebridge sessions.
+`context` | | map | Accessory context.  Persisted across homebridge sessions.
 `firmware` | Y | string | Accessory firmware revision.  Exposed as `Firmware Revision` in the `Accessory Information` service.
 `hardware` | Y | string | Accessory hardware revision.  Exposed as `Hardware Revision` in the `Accessory Information` service.
 `id` | | string | Accessory unique ID.  Exposed as `Serial Number` in the `Accessory Information` service.  The homebridge-lib library uses this to identify the accessory.  The HomeKit accessory UUID is based on this.  It's value must remain constant over time, so use device serial number or or mac address.
@@ -47,7 +47,7 @@ constructor(platform, params)
 Parameter | Type | Description
 --------- | ---- | -----------
 `platform` | [`LibPlatform`](LibPlatform) | Reference to the platform plugin. Stored in the `platform` property.
-`params` | object | Accessory parameters.
+`params` | map | Accessory parameters.
 `params.firmware` | string | (optional) Accessory firmware revision.  Stored in the `firmware` property.
 `params.hardware` | string | (optional) Accessory hardware revision.  Stored in the `hardware` property.
 `params.id` | string | Accessory unique ID.  Stored in the `id` property.
