@@ -21,7 +21,7 @@ Property | Set | Type | Description
 
 Method | Modifier | Description
 ------ | -------- | -----------
-[`constructor()`](#constructor) | abstract | Initialises an instance of `LibObject`.
+[`constructor()`](#constructor) | | Initialises an instance of `LibObject`.
 [`debug()`](#debug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
 [`emit()`](#emit) | final | Safely emits an event, catching any errors. <br>Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_emitter_emit_eventname_args).
 [`error()`](#error) | final | Writes a formatted error message to homebridge's standard error.
