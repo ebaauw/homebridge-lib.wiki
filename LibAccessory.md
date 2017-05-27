@@ -7,7 +7,7 @@ Property | Set | Type | Description
 -------- | --- | ---- | -----------
 `Accessory` | | class | Inherited from [`LibObject`](LibObject).
 `Characteristic` | | class | Inherited from [`LibObject`](LibObject).
-`Service` | | function | class from [`LibObject`](LibObject).
+`Service` | | class | class from [`LibObject`](LibObject).
 `context` | Y | object | Accessory context.  Persisted across homebridge sessions.
 `firmware` | Y | string | Accessory firmware revision.  Exposed as `Firmware Revision` in the `Accessory Information` service.
 `hardware` | Y | string | Accessory hardware revision.  Exposed as `Hardware Revision` in the `Accessory Information` service.
