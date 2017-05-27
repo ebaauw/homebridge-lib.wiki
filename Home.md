@@ -1,4 +1,4 @@
-The homebridge-lib library provides a number of abstract superclasses, that act as delegates for a homebridge platform plugins, a HomeKit accessories, a HomeKit service, and a HomeKit characteristic:
+The homebridge-lib library provides a number of abstract superclasses, that act as delegates for a homebridge platform plugin, a HomeKit accessory, a HomeKit service, and a HomeKit characteristic:
 
 Abstract Class                           | Extends        | Delegate for        | HomeKit
 ---------------------------------------- | -------------- | ------------------- | -------------
