@@ -35,7 +35,7 @@ Method | Modifier | Description
 #### `createCharacteristic()`
 Adds a custom HomeKit characteristic, `Characteristic[name]`, to `Characteristic`.
 ```javascript
-LibPlatform.createCharacteristic(name, uuid, props, displayName = name)
+static createCharacteristic(name, uuid, props, displayName = name)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
@@ -44,17 +44,17 @@ Parameter | Type | Description
 `props` | object | The properties for the custom characteristic.
 `props.format` | string | Format of the characteristic value.  See [`Characteristic.Formats`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js#L63).
 `props.unit` | string | Unit of the characteristic value.  See [`Characteristic.Units`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js#L79).
-`props.maxValue` | number | Maximum allows value for the characteristic.
+`props.maxValue` | number | Maximum allowed value for the characteristic.
 `props.minValue` | number | Minimum allowed value for the characteristic.
 `props.minStep` | number | Step value for the characteristic.
 `props.validValues` | array | Valid values for the characteristic.
 `props.perms` | array of string | Characteristic permissions.  See [`Characteristic.Perms`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js#L89).
-`displayName` | string | The name for the custom characteristics, as displayed in HomeKit apps.  Defaults to `id`.
+`displayName` | string | The name for the custom characteristics, as displayed in HomeKit apps.  Defaults to `name`.
 
 #### `createService()`
 Adds a custom HomeKit service, `Service[name]`, to `Service`.
 ```javascript
-LibPlatform.createService(id, uuid, characteristics, optionalCharacteristics)
+static createService(id, uuid, characteristics, optionalCharacteristics)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
@@ -73,19 +73,49 @@ Event | Parameters | Description
 `upnpDeviceAlive` | `address`, `message` | Emitted when a new UPnP device is found by the UPnP listener.
 `upnpDeviceFound` | `address`, `response` | Emitted when a new UPnP device is found by UPnP search.
 
-A subclass of `LibPlatform` may implement listeners for these events, though `this.on()`.
-
 ## Homebridge Interface
 `LibPlatform` uses the following methods and events to interact with homebridge.
 
 ### Methods
 `LibPlatform` provides the following public methods to homebridge:
 
-Method | Parameters | Modifier | Description
------- | --------- | --- | -----------
-`configureAccessory()` | `accessory` | final | Called by homebridge to restore an accessory from persistent storage.
-`constructor()` | `log`, `config`, `homebridge` | abstract | Called by homebridge to initialise the platform plugin.
-`static loadPlatform()` | `homebridge`, `pkg`, `name`, `Platform` | final | Called by homebridge (through `index.js`) to load the platform plugin.
+Method | Modifier | Description
+------ | -------- | -----------
+[`configureAccessory()`](#configureaccessory) | final | Called by homebridge after restoring an accessory from persistent storage.
+[`constructor()`](#constructor) | abstract | Called by homebridge to initialise the platform plugin.
+[`loadPlatform()`](#loadplatform) | final | Called by homebridge (through `index.js`) to load the platform plugin.
+
+#### `configureAccessory()`
+Called by homebridge after restoring an accessory from persistent storage.
+```javascript
+configureAccessory(accessory)
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+`accessory` | `PlatformAccessory` | A reference to the restored accessory.
+
+#### `constructor()`
+Called by homebridge to initialise the platform plugin.
+```javascript
+constructor(log, configJson, homebridge)
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+`log` | [`Logger`](https://github.com/nfarina/homebridge/blob/master/lib/logger.js) | A reference to the logger homebridge created for the plugin.
+`config` | object | The object corresponding to this plugin from the `platforms` array in `config.json`.
+`homebridge` | class | A reference to the homebridge [API](https://github.com/nfarina/homebridge/blob/master/lib/api.js).
+
+#### `loadPlatform()`
+Called by homebridge (through `index.js`) to load the platform plugin.
+```javascript
+static loadPlatform(homebridge, packageJson, name, Platform)
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+`homebridge` | class | A reference to the homebridge [`API`](https://github.com/nfarina/homebridge/blob/master/lib/api.js).
+`packageJson` | object | The contents of the plugin's `package.json` file.
+`name` | string | Platform name (as used in `config.json`).
+`Platform` | `LibPlatform` | A reference to the platform constructor.
 
 ### Events
 `LibPlatform` handles the following events from homebridge (and NodeJS):
