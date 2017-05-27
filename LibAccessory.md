@@ -57,19 +57,18 @@ Parameter | Type | Description
 `params.software` | string | (optional) Accessory software revision.  Stored in the `software` property.
 
 ### Events
-
-`LibAccessory` handles the following events:
-
-Event | Parameters | Description
------ | ---------- | -----------
-`error` | `error` | Inherited from [`LibObject`](LibObject).
-`identify` | `paired`, `callback` | Emitted by homebridge when a HomeKit app issues `Identify` of the accessory.
-
 `LibAccessory` emits the following events:
 
+Event | Description
+----- | -----------
+`identify` | Emitted when `Identify` in the `Accessory Information` service is selected.
+
+## Homebridge Interface
+`LibPlatform` uses the following events to interact with homebridge.
+
+### Events
+`LibAccessory` handles the following events from homebridge:
+
 Event | Parameters | Description
 ----- | ---------- | -----------
-`heartbeat` | `beat` | Emitted every second.
-`identify` | | Emitted when `Identify` in the `Accessory Information` service is selected.
-`upnpDeviceAlive` | `address`, `response` | Emitted when a new UPnP device is found by the UPnP listener.
-`upnpDeviceFound` | `address`, `response` | Emitted when a new UPnP device is found by UPnP search.
+`identify` | `paired`, `callback` | Emitted by homebridge when a HomeKit app issues `Identify` of the accessory.
