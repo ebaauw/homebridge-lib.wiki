@@ -23,11 +23,18 @@ Method | Modifier | Description
 ------ | -------- | -----------
 [`static createCharacteristic()`](#createcharacteristic) | final | Create a custom `Characteristic`.
 [`static createService()`](#createservice) | final | Create a custom `Service`.
+[`debug()`](./LibObject#debug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`. <br>Inherited from [`LibObject`](LibObject).
+[`emit()`](./LibObject#emit) | final | Safely emits an event, catching any errors. <br>Inherited from [`LibObject`](LibObject).
+[`error()`](./LibObject#error) | final | Writes a formatted error message to homebridge's standard error. <br>Inherited from [`LibObject`](LibObject).
+[`info()`](./LibObject#info) | final | Writes a formatted log message to homebridge's standard output. <br>Inherited from [`LibObject`](LibObject).
+[`newError()`](./LibObject#newerror) | final | Returns a newly created [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error), initialised with a formatted message. <br>Inherited from [`LibObject`](LibObject).
+[`on()`](./LibObject#on) | final | Registers an event listener.  <br>Inherited from [`LibObject`](LibObject).
+[`warning()`](./LibObject#warning) | final | Writes a formatted warning message to homebridge's standard error. <br>Inherited from [`LibObject`](LibObject).
+
 [`debug()`](./LibObject#debug) | final | Inherited from [`LibObject`](LibObject).
 `emit()` | final | Inherited from [`LibObject`](LibObject).
 `error()` | final | Inherited from [`LibObject`](LibObject).
 `info()` | final | Inherited from [`LibObject`](LibObject).
-`msg()`  | Inherited from [`LibObject`](LibObject).
 `newError()` | final | Inherited from [`LibObject`](LibObject).
 `on()` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 `onExit()` | Called just before NodeJS exits.
