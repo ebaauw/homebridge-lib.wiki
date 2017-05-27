@@ -1,6 +1,6 @@
 `LibPlatform` is an abstract superclass that handles the interaction with homebridge for a dynamic platform plugin.  An actual homebridge platform plugin creates a (final) subclass of `LibPlatform`, extending it to discover the devices to be exposed to HomeKit.
 
-`LibPlatform` extends [`LibObject`](LibObject), which, in turn, extends [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+`LibPlatform` extends [`LibObject`](LibObject), which extends [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 
 ## Plugin Interface
 This section describes the public properties, methods, and events `LibPlatform` exposes to an actual homebridge platform plugin.
