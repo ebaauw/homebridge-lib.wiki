@@ -38,7 +38,7 @@ obj = new LibObject(platform, name)
 Parameter | Type | Description
 --------- | ---- | -----------
 return value | `LibObject` | Newly created `LibObject` instance.
-`platform` | [`LibPlatform`](LibPlatform) | Reference to object's platform.  Stored in `platform` property.
+`platform` | [`LibPlatform`](LibPlatform) | Reference to the platform plugin.  Stored in the `platform` property.
 `name` | string | Object name.  Stored in `name` property.
 
 #### `debug()`
