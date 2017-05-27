@@ -48,7 +48,7 @@ Parameter | Type | Description
 --------- | ---- | -----------
 `platform` | [`LibPlatform`](LibPlatform) | Reference to the platform plugin. Stored in the `platform` property.
 `params` | map | Accessory parameters.
-`params.category` | integer | Accessory category.  See [`Accessory.Categories`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js#L85).
+`params.category` | number | Accessory category.  See [`Accessory.Categories`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js#L85).
 `params.firmware` | string | (optional) Accessory firmware revision.  Stored in the `firmware` property.
 `params.hardware` | string | (optional) Accessory hardware revision.  Stored in the `hardware` property.
 `params.id` | string | Accessory unique ID.  Stored in the `id` property.
