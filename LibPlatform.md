@@ -1,6 +1,6 @@
 `LibPlatform` is an abstract superclass that handles the interaction with homebridge for a dynamic platform plugin.  An actual homebridge platform plugin creates a (final) subclass of `LibPlatform`, extending it to discover the devices to be exposed to HomeKit.
 
-`LibPlatform` extends [`LibObject`](./LibObject), which, in turn, extends [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+`LibPlatform` extends [`LibObject`](LibObject), which, in turn, extends [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 
 ## Plugin Interface
 This section describes the public properties, methods, and events `LibPlatform` exposes to an actual homebridge platform plugin.
@@ -23,15 +23,15 @@ Method | Modifier | Description
 ------ | -------- | -----------
 [`createCharacteristic()`](#createcharacteristic) | `static` final | Create a custom `Characteristic`.
 [`createService()`](#createservice) | `static` final | Create a custom `Service`.
-[`debug()`](./LibObject#debug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`. <br>Inherited from [`LibObject`](LibObject).
-[`emit()`](./LibObject#emit) | final | Safely emits an event, catching any errors. <br>Inherited from [`LibObject`](LibObject).
-[`error()`](./LibObject#error) | final | Writes a formatted error message to homebridge's standard error. <br>Inherited from [`LibObject`](LibObject).
-[`info()`](./LibObject#info) | final | Writes a formatted log message to homebridge's standard output. <br>Inherited from [`LibObject`](LibObject).
-[`newError()`](./LibObject#newerror) | final | Returns a newly created [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error), initialised with a formatted message. <br>Inherited from [`LibObject`](LibObject).
-[`on()`](./LibObject#on) | final | Registers an event listener.  <br>Inherited from [`LibObject`](LibObject).
-[`warning()`](./LibObject#warning) | final | Writes a formatted warning message to homebridge's standard error. <br>Inherited from [`LibObject`](LibObject).
+[`debug()`](LibObject#debug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`. <br>Inherited from [`LibObject`](LibObject).
+[`emit()`](LibObject#emit) | final | Safely emits an event, catching any errors. <br>Inherited from [`LibObject`](LibObject).
+[`error()`](LibObject#error) | final | Writes a formatted error message to homebridge's standard error. <br>Inherited from [`LibObject`](LibObject).
+[`info()`](LibObject#info) | final | Writes a formatted log message to homebridge's standard output. <br>Inherited from [`LibObject`](LibObject).
+[`newError()`](LibObject#newerror) | final | Returns a newly created [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error), initialised with a formatted message. <br>Inherited from [`LibObject`](LibObject).
+[`on()`](LibObject#on) | final | Registers an event listener.  <br>Inherited from [`LibObject`](LibObject).
+[`warning()`](LibObject#warning) | final | Writes a formatted warning message to homebridge's standard error. <br>Inherited from [`LibObject`](LibObject).
 
-[`debug()`](./LibObject#debug) | final | Inherited from [`LibObject`](LibObject).
+[`debug()`](LibObject#debug) | final | Inherited from [`LibObject`](LibObject).
 `emit()` | final | Inherited from [`LibObject`](LibObject).
 `error()` | final | Inherited from [`LibObject`](LibObject).
 `info()` | final | Inherited from [`LibObject`](LibObject).
