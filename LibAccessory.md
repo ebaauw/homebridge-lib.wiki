@@ -23,9 +23,10 @@ Property | Set | Type | Description
 
 Method | Parameters | Modifier | Description
 ------ | --------- | --- | -----------
-`constructor()` | `platform`, `context` | abstract | Initialise an instance of `LibAccessory` for `LibPlatform` `platform` and an accessory specified by `context`.  If a `PlatformAccessory` for `context` was already created or loaded, it is linked to this `LibAccessory` instance.  Otherwise, a `PlatformAccessory` is created from `context`. <br>Extended from [`LibObject`](LibObject).
+`constructor()` | `platform`, `request` | abstract | Initialise an instance of `LibAccessory` for `LibPlatform` `platform` and an accessory specified by `request`.  If a `PlatformAccessory` for `request` was already created or loaded, it is linked to this `LibAccessory` instance.  Otherwise, a `PlatformAccessory` is created from `request`. <br>Extended from [`LibObject`](LibObject).
 `debug()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `error()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
+`emit()` | `eventName`, ... | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter) through [`LibObject`](LibObject).
 `info()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `msg()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
 `newError()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
