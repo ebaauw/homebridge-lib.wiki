@@ -21,8 +21,8 @@ Property | Set | Type | Description
 
 Method | Modifier | Description
 ------ | -------- | -----------
-[`static createCharacteristic()`](#createcharacteristic) | final | Create a custom `Characteristic`.
-[`static createService()`](#createservice) | final | Create a custom `Service`.
+[`createCharacteristic()`](#createcharacteristic) | `static` final | Create a custom `Characteristic`.
+[`createService()`](#createservice) | `static` final | Create a custom `Service`.
 [`debug()`](./LibObject#debug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`. <br>Inherited from [`LibObject`](LibObject).
 [`emit()`](./LibObject#emit) | final | Safely emits an event, catching any errors. <br>Inherited from [`LibObject`](LibObject).
 [`error()`](./LibObject#error) | final | Writes a formatted error message to homebridge's standard error. <br>Inherited from [`LibObject`](LibObject).
