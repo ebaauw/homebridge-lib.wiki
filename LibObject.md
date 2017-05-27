@@ -1,4 +1,4 @@
-`LibObject` is an abstract superclass that serves as a base class for all homebridge-lib classes.  It provides basic functionality for logging and error handling, common to `LibPlatform`, `LibAccessory`, `LibService`, and `LibCharacteristic`.
+`LibObject` is an abstract superclass that serves as a base class for all homebridge-lib classes.  It provides basic functionality for logging and error handling, common to [`LibPlatform`](./LibPlatform), [`LibAccessory`](./LibAccessory), [`LibService`](./LibService), and [`LibCharacteristic`](./LibCharacteristic).
 
 ### Properties
 `LibObject` provides the following public properties:
@@ -22,7 +22,7 @@ Method | Modifier | Description
 [`error()`](#error) | final | Writes a formatted error message to homebridge's standard error.
 [`format()`](#format) | final | Returns a formatted message.
 [`info()`](#info) | final | Writes a formatted log message to homebridge's standard output.
-[`newError()`](#newerror) | final | Returns a newly created `Error`, initialised with a formatted message.
+[`newError()`](#newerror) | final | Returns a newly created [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error), initialised with a formatted message.
 [`on()`](#on) | final | Registers an event listener.  Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 [`warning()`](#warning) | final | Writes a formatted warning message to homebridge's standard error.
 
@@ -34,7 +34,7 @@ obj = new LibObject(platform, params)
 Parameter | Type | Description
 --------- | ---- | -----------
 return value | `LibObject` | Newly created `LibObject` instance.
-`platform` | `LibPlatform` | Reference to object's platform.  Stored in `platform` property.
+`platform` | [`LibPlatform`](./LibPlatform) | Reference to object's platform.  Stored in `platform` property.
 `params` | object | Object parameters.
 `params.name` | string | Object name.  Stored in `name` property.
 
@@ -86,13 +86,13 @@ Parameter | Type | Description
 `msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
 
 #### `newError()`
-Returns a newly created `Error`, initialised with a formatted message.
+Returns a newly created [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error), initialised with a formatted message.
 ```javascript
 myError = this.newError(msg, ...args);
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
-return value | Error | Newly created `Error`.
+return value | [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error) | Newly created `Error`.
 `msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
 
 #### `on()`
@@ -115,11 +115,4 @@ Parameter | Type | Description
 `msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
 
 ### Events
-
-`LibObject` handles the following events:
-
-Event | Parameters | Description
------ | ---------- | -----------
-`error` | `error` | Writes the error to homebridge's standard error.
-
 `LibObject` does not emit any events.
