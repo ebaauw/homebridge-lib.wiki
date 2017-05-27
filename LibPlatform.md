@@ -39,7 +39,6 @@ LibPlatform.createCharacteristic(name, uuid, props, displayName = name)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
-return value | -- | None.
 `name` | string | The name for the custom characteristic.
 `uuid` | string | The UUID for the custom characteristic.
 `props` | object | The properties for the custom characteristic.
@@ -53,13 +52,12 @@ return value | -- | None.
 `displayName` | string | The name for the custom characteristics, as displayed in HomeKit apps.  Defaults to `id`.
 
 #### `createService()`
-Adds a custom HomeKit service, `Service[name]` to `Service`.
+Adds a custom HomeKit service, `Service[name]`, to `Service`.
 ```javascript
 LibPlatform.createService(id, uuid, characteristics, optionalCharacteristics)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
-return value | -- | None.
 `name` | string | The name for the custom service.
 `uuid` | string | The UUID for the custom service.
 `characteristics` | array of `Characteristic` classes | The mandatory characteristics for the custom service.
@@ -70,7 +68,7 @@ return value | -- | None.
 
 Event | Parameters | Description
 ----- | ---------- | -----------
-`accessoryRestored` | `context` | Emitted when an accessory has been restored from persistent storage.
+`accessoryRestored` | `class`, `context` | Emitted when an accessory has been restored from persistent storage.
 `heartbeat` | `beat` | Emitted every second.
 `upnpDeviceAlive` | `address`, `message` | Emitted when a new UPnP device is found by the UPnP listener.
 `upnpDeviceFound` | `address`, `response` | Emitted when a new UPnP device is found by UPnP search.
