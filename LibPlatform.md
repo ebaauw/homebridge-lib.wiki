@@ -60,8 +60,8 @@ Parameter | Type | Description
 --------- | ---- | -----------
 `name` | string | The name for the custom service.
 `uuid` | string | The UUID for the custom service.
-`characteristics` | array of `Characteristic` classes | The mandatory characteristics for the custom service.
-`optionalCharacteristics` | array of `Characteristic` classes | The optional characteristics for the custom service.
+`characteristics` | array of class | The mandatory characteristics for the custom service.
+`optionalCharacteristics` | array of class | The optional characteristics for the custom service.
 
 ### Events
 `LibPlatform` emits the following events:
@@ -78,7 +78,7 @@ Emitted when an accessory has been restored from persistent storage.
 
 Parameter | Type | Description
 --------- | ---- | -----------
-`class` | string | The name of the class of the accessory.  This is a subclass of [`LibAccessory`](LibAccessory).
+`className` | string | The name of the class of the accessory.  This is a subclass of [`LibAccessory`](LibAccessory).
 `context` | map | The persisted `context` property of the accessory.
 
 #### `heartbeat`
@@ -146,7 +146,7 @@ Parameter | Type | Description
 `homebridge` | class | A reference to the homebridge [`API`](https://github.com/nfarina/homebridge/blob/master/lib/api.js).
 `packageJson` | map | The contents of the plugin's `package.json` file.
 `name` | string | Platform name (as used in `config.json`).
-`Platform` | `LibPlatform` | A reference to the platform constructor.
+`Platform` | class | A reference to the platform plugin, which is a subclass of `LibPlatform`.
 
 ### Events
 `LibPlatform` handles the following events from homebridge (and NodeJS):
