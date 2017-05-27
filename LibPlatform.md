@@ -1,7 +1,7 @@
 `LibPlatform` is an abstract superclass that handles the interaction with homebridge for a dynamic platform plugin.  An actual homebridge platform plugin creates a (final) subclass of `LibPlatform`, extending it to discover the devices to be exposed to HomeKit.
 
-## Plug-in Interface
-`LibPlatform` provides the properties, methods, and events described in this section to a plugin.
+## Plugin Interface
+`LibPlatform` provides the properties, methods, and events described in this section.
 
 ### Properties
 `LibPlatform ` provides the following public properties to a plugin:
