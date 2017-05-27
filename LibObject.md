@@ -1,30 +1,42 @@
 `LibObject` is an abstract superclass that serves as a base class for all homebridge-lib classes.  It provides basic functionality for logging and error handling, common to `LibPlatform`, `LibAccessory`, `LibService`, and `LibCharacteristic`.
 
 ### Properties
-`LibObject` provides the following properties:
+`LibObject` provides the following public properties:
 
 Property | Set | Type | Description
 -------- | --- | ---- | -----------
-`Accessory` | | class | `Accessory` from HAP-NodeJS.
-`Characteristic` | | class | `Characteristic` from HAP-NodeJS.
-`Service` | | class | `Service` from HAP-NodeJS.
+`Accessory` | | class | [`Accessory`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
+`Characteristic` | | class | [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
+`Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `name` | Y | string | Object name. <br>When set, used by `error()`, `warning()`, `info()`, and `debug()`.
-`platform` | | object | Link to object's platform (`LibPlatform` instance).
+`platform` | | `LibPlatform` | Reference to object's platform.
 
 ### Methods
 `LibObject` provides the following public methods:
 
-Method | Parameters | Modifier | Description
------- | --------- | --- | -----------
-`constructor()` | `platform`, `name` | abstract | Initialises an instance of `LibObject` for `platform` and with `name`.
-`debug()` | `message`, ... | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
-`emit()` | `eventName`, ... | final | Emits an event, catching any errors. <br>Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
-`error()` | `message `, ... | final | Writes a formatted error message to homebridge's standard error.
-`info()` | `message `, ... | final | Writes a formatted log message to homebridge's standard output.
-`msg()` | `message `, ... | final | Returns a formatted message.
-`newError()` | `message `, ... | final | Returns a newly created `Error`, initialised with a formatted message.
-`on()` | `eventName`, `listener` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
-`warning()` | `message `, ... | final | Writes a formatted warning message to homebridge's standard error.
+Method | Modifier | Description
+------ | -------- | -----------
+`constructor()` | abstract | Initialises an instance of `LibObject`.
+`debug()` | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
+`emit()` | Safely emits an event, catching any errors. <br>Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+`error()` | final | Writes a formatted error message to homebridge's standard error.
+`info()` | final | Writes a formatted log message to homebridge's standard output.
+`msg()` | final | Returns a formatted message.
+`newError()` | final | Returns a newly created `Error`, initialised with a formatted message.
+`on()` | final | Registers an event listener.  Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+`warning()` | final | Writes a formatted warning message to homebridge's standard error.
+
+#### `constructor()`
+Initialises an instance of `LibObject`.
+```javascript
+obj = new LibObject(platform, config)
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+return value | `LibObject` | Newly created `LibObject` instance.
+`platform` | `LibPlatform` | Value for object's `platform` property.
+`config` | object | LibObject configuration.
+`config.name` | string | Initial value for object's `name` property.
 
 ### Events
 
