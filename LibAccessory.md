@@ -5,15 +5,18 @@
 
 Property | Set | Type | Description
 -------- | --- | ---- | -----------
-`Accessory` | | function | Inherited from [`LibObject`](LibObject).
-`Characteristic` | | function | Inherited from [`LibObject`](LibObject).
-`Service` | | function | Inherited from [`LibObject`](LibObject).
+`Accessory` | | class | Inherited from [`LibObject`](LibObject).
+`Characteristic` | | class | Inherited from [`LibObject`](LibObject).
+`Service` | | function | class from [`LibObject`](LibObject).
 `context` | Y | object | Accessory context.  Persisted across homebridge sessions.
-`id` | Y | string | Accessory unique ID.  Exposed as `Serial Number` in the `Accessory Information` service.  The homebridge-lib library uses this to identify the accessory.  The HomeKit accessory UUID is based on this.  It's value must remain constant over time, so use device serial number or or mac address.
-`manufacturer` | | string | Accessory manufacturer.  Exposed as `Manufacturer` in the `Accessory Information` service.
-`model` | | string | Accessory model.  Exposed as `Model` in the Accessory Information service.
+`firmware` | Y | string | Accessory firmware revision.  Exposed as `Firmware Revision` in the `Accessory Information` service.
+`hardware` | Y | string | Accessory hardware revision.  Exposed as `Hardware Revision` in the `Accessory Information` service.
+`id` | | string | Accessory unique ID.  Exposed as `Serial Number` in the `Accessory Information` service.  The homebridge-lib library uses this to identify the accessory.  The HomeKit accessory UUID is based on this.  It's value must remain constant over time, so use device serial number or or mac address.
+`manufacturer` | Y | string | Accessory manufacturer.  Exposed as `Manufacturer` in the `Accessory Information` service.
+`model` | Y | string | Accessory model.  Exposed as `Model` in the Accessory Information service.
 `name` | Y | string | Accessory name. <br>Inherited from [`LibObject`](LibObject).
 `platform` | | function | `LibPlatform` instance to which this accessory belongs. <br>Inherited from [`LibObject`](LibObject).
+`software` | Y | string | Accessory software revision.  Exposed as `Software Revision` in the `Accessory Information` service.
 
 ### Methods
 `LibAccessory` provides the following public methods:
