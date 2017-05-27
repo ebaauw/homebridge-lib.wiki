@@ -9,7 +9,7 @@ Property | Set | Type | Description
 `Characteristic` | | class | [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `name` | Y | string | Object name. <br>When set, used by `error()`, `warning()`, `info()`, and `debug()`.
-`platform` | | `LibPlatform` | Reference to object's platform.
+`platform` | | [`LibPlatform`](./LibPlatform) | Reference to object's platform.
 
 ### Methods
 `LibObject` provides the following public methods:
@@ -17,12 +17,12 @@ Property | Set | Type | Description
 Method | Modifier | Description
 ------ | -------- | -----------
 [`constructor()`](#constructor) | abstract | Initialises an instance of `LibObject`.
-[`debug()`]() | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
+[`debug()`](#debug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
 [`emit()`](#emit) | final | Safely emits an event, catching any errors. <br>Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 [`error()`](#error) | final | Writes a formatted error message to homebridge's standard error.
 [`info()`](#info) | final | Writes a formatted log message to homebridge's standard output.
 [`msg()`](#msg) | final | Returns a formatted message.
-[`newError()`](#newError) | final | Returns a newly created `Error`, initialised with a formatted message.
+[`newError()`](#newerror) | final | Returns a newly created `Error`, initialised with a formatted message.
 [`on()`](#on) | final | Registers an event listener.  Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 [`warning()`](#warning) | final | Writes a formatted warning message to homebridge's standard error.
 
