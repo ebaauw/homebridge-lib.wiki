@@ -54,7 +54,7 @@ status = this.emit(eventName, ...args);
 Parameter | Type | Description
 --------- | ---- | -----------
 return value | boolean | `true` if event has listeners.
-`eventName` | string | Name of the event.'
+`eventName` | string | Name of the event.
 `...args` | | Arguments passed to event listeners.
 
 #### `error()`
