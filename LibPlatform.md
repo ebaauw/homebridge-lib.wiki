@@ -1,10 +1,10 @@
 `LibPlatform` is an abstract superclass that handles the interaction with homebridge for a dynamic platform plugin.  An actual homebridge platform plugin creates a (final) subclass of `LibPlatform`, extending it to discover the devices to be exposed to HomeKit.
 
 ## Plugin Interface
-`LibPlatform` provides the properties, methods, and events described in this section.
+This section describes the public properties, methods, and events `LibPlatform` exposes to an actual homebridge platform plugin.
 
 ### Properties
-`LibPlatform ` provides the following public properties to a plugin:
+`LibPlatform ` provides the following public properties:
 
 Property | Set | Type | Description
 -------- | --- | ---- | -----------
@@ -17,28 +17,28 @@ Property | Set | Type | Description
 A subclass of `LibPlatform` may access these properties through `this.`_property_.
 
 ### Methods
-`LibPlatform` provides the following public methods to a plugin:
+`LibPlatform` provides the following public methods:
 
-Method | Parameters | Modifier | Description
------- | --------- | --- | -----------
-`static createCharacteristic()` | `id`, `uuid`, `props`, `name` | final | Create a custom `Characteristic`.  `name` is optional and defaults to `id`.
-`static createService()` | `id`, `uuid`, `characteristics`, `optionalCharacteristics` | final | Create a custom `Service`.
-`debug()` | `message`, ... | final | Inherited from [`LibObject`](LibObject).
-`emit()` | `eventName`, ... | final | Inherited from [`LibObject`](LibObject).
-`error()` | `message `, ... | final | Inherited from [`LibObject`](LibObject).
-`info()` | `message `, ... | final | Inherited from [`LibObject`](LibObject).
-`msg()` | `message `, ... | final | Inherited from [`LibObject`](LibObject).
-`newError()` | `message `, ... | final | Inherited from [`LibObject`](LibObject).
-`on()` | `eventName`, `listener` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
-`onExit()` | `status` | | Called just before NodeJS exits.
-`warning()` | `message `, ... | final | Inherited from [`LibObject`](LibObject).
+Method | Modifier | Description
+------ | -------- | -----------
+`static createCharacteristic()` | final | Create a custom `Characteristic`.
+`static createService()` | final | Create a custom `Service`.
+`debug()` | final | Inherited from [`LibObject`](LibObject).
+`emit()` | final | Inherited from [`LibObject`](LibObject).
+`error()` | final | Inherited from [`LibObject`](LibObject).
+`info()` | final | Inherited from [`LibObject`](LibObject).
+`msg()`  | Inherited from [`LibObject`](LibObject).
+`newError()` | final | Inherited from [`LibObject`](LibObject).
+`on()` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+`onExit()` | Called just before NodeJS exits.
+`warning()` | final | Inherited from [`LibObject`](LibObject).
 
 A subclass of `LibPlatform` may call these methods through `this.`_method_`()`.  Abstract methods must be extended by the subclass.  Final methods must not be extended.  An extended method must invoke `super.`_method_`()` before doing anything else.
 
 #### `createCharacteristic()`
 Adds a custom HomeKit characteristic, `Characteristic[id]` to HAP-NodeJS's `Characteristic`.
 ```javascript
-static createCharacteristic(id, uuid, props, name = id) { ... }
+static createCharacteristic(id, uuid, props, name = id)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
@@ -80,7 +80,7 @@ Event | Parameters | Description
 
 A subclass of `LibPlatform` may implement listeners for these events, though `this.on()`.
 
-## Homebridge
+## Homebridge Interface
 `LibPlatform` uses the following methods and events to interact with homebridge.
 
 ### Methods
