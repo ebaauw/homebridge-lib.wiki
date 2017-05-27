@@ -74,15 +74,6 @@ Event | Parameters | Description
 `upnpDeviceFound` | `address`, `response` | Emitted when a new UPnP device is found by UPnP search.
 
 #### `accessoryRestored`
-Emitted every second.
-```javascript
-this.on('heartbeat', (beat) => { /* ... */ });
-```
-Parameter | Type | Description
---------- | ---- | -----------
-`beat` | integer | This heartbeat's sequence number.
-
-#### `heartbeat`
 Emitted when an accessory has been restored from persistent storage.
 ```javascript
 this.on('accessoryRestored', (class, context) => { /* ... */ });
@@ -91,6 +82,15 @@ Parameter | Type | Description
 --------- | ---- | -----------
 `class` | string | The name of the accessory's class, which is a subclass of [`LibAccessory`](LibAccessory).
 `context` | object | The accessory's `context` property.
+
+#### `heartbeat`
+Emitted every second.
+```javascript
+this.on('heartbeat', (beat) => { /* ... */ });
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+`beat` | integer | This heartbeat's sequence number.
 
 
 ## Homebridge Interface
