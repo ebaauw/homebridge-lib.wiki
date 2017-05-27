@@ -13,19 +13,17 @@ Property | Set | Type | Description
 `Accessory` | | class | [`Accessory`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS). <br>Inherited through [`LibObject`](LibObject).
 `Characteristic` | | class | [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS). <br>Inherited through [`LibObject`](LibObject).
 `Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS). <br>Inherited through [`LibObject`](LibObject).
-`name` | Y | string | Empty, as homebridge already includes the plugin name in any messages. <br>Inherited from [`LibObject`](LibObject).
+`name` | Y | string | Empty, as homebridge already includes the plugin name in messages. <br>Inherited from [`LibObject`](LibObject).
 `platform` | | `LibPlatform` | Reference to `this`. <br>Inherited from [`LibObject`](LibObject).
-
-A subclass of `LibPlatform` may access these properties through `this.`_property_.
 
 ### Methods
 `LibPlatform` provides the following public methods:
 
 Method | Modifier | Description
 ------ | -------- | -----------
-`static createCharacteristic()` | final | Create a custom `Characteristic`.
-`static createService()` | final | Create a custom `Service`.
-`debug()` | final | Inherited from [`LibObject`](LibObject).
+[`static createCharacteristic()`](#createcharacteristic) | final | Create a custom `Characteristic`.
+[`static createService()`](#createservice) | final | Create a custom `Service`.
+[`debug()`](./LibObject#debug) | final | Inherited from [`LibObject`](LibObject).
 `emit()` | final | Inherited from [`LibObject`](LibObject).
 `error()` | final | Inherited from [`LibObject`](LibObject).
 `info()` | final | Inherited from [`LibObject`](LibObject).
@@ -34,8 +32,6 @@ Method | Modifier | Description
 `on()` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 `onExit()` | Called just before NodeJS exits.
 `warning()` | final | Inherited from [`LibObject`](LibObject).
-
-A subclass of `LibPlatform` may call these methods through `this.`_method_`()`.  Abstract methods must be extended by the subclass.  Final methods must not be extended.  An extended method must invoke `super.`_method_`()` before doing anything else.
 
 #### `createCharacteristic()`
 Adds a custom HomeKit characteristic, `Characteristic[id]` to HAP-NodeJS's `Characteristic`.
