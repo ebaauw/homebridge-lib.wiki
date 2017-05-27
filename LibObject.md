@@ -19,7 +19,6 @@ Method | Modifier | Description
 [`debug()`](#debug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
 [`emit()`](#emit) | final | Safely emits an event, catching any errors. <br>Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_emitter_emit_eventname_args).
 [`error()`](#error) | final | Writes a formatted error message to homebridge's standard error.
-[`format()`](#format) | final | Returns a formatted message.
 [`info()`](#info) | final | Writes a formatted log message to homebridge's standard output.
 [`newError()`](#newerror) | final | Returns a newly created [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error), initialised with a formatted message.
 [`on()`](#on) | final | Registers an event listener.  Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_emitter_on_eventname_listener).
@@ -64,16 +63,6 @@ this.error(msg, ...args)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
-`msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
-
-#### `format()`
-Returns a formatted message.
-```javascript
-myMessage = this.format(msg, ...args);
-```
-Parameter | Type | Description
---------- | ---- | -----------
-return value | string | Formatted message.
 `msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
 
 #### `info()`
