@@ -42,11 +42,11 @@ Method | Modifier | Description
 #### `constructor()`
 Initialise an instance of `LibAccessory`.
 ```javascript
-constructor(platform, props)
+constructor(platform, params)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
-`platform` | `LibPlatform` | Reference to the platform plugin. Stored in the `platform` property.
+`platform` | [`LibPlatform`](LibPlatform) | Reference to the platform plugin. Stored in the `platform` property.
 `params` | object | Accessory parameters.
 `params.firmware` | string | (optional) Accessory firmware revision.  Stored in the `firmware` property.
 `params.hardware` | string | (optional) Accessory hardware revision.  Stored in the `hardware` property.
