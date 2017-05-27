@@ -1,4 +1,4 @@
-`LibService` is an abstract superclass that handles the interaction with homebridge for a dynamic platform plugin.  An actual homebridge platform plugin creates, per resource or endpoint type to be exposed to HomeKit, a (final) subclass of `LibService`, extending it to handle the interaction with the resource or endpoint.
+`LibService` is an abstract superclass that handles the interaction with a HAP-NodeJS [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) for a homebridge dynamic platform plugin.  An actual homebridge platform plugin creates, per resource type to be exposed to HomeKit, a subclass of `LibService`, to handle the interaction with the resource.
 
 `LibService` extends [`LibObject`](LibObject), which extends [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 
@@ -30,6 +30,8 @@ Method | Modifier | Description
 [`on()`](LibObject#on) | final | Registers an event listener.
 [`warning()`](LibObject#warning) | final | Writes a formatted warning message to homebridge's standard error.
 
+In addition to these fixed properties, homebridge-lib creates a property for the value of each associated [`LibCharacteristic`](LibCharacteristic) instance.
+
 #### `constructor()`
 Initialise an instance of `LibService`.
 ```javascript
@@ -38,7 +40,7 @@ constructor(parent, params)
 Parameter | Type | Description
 --------- | ---- | -----------
 `parent` | [`LibAccessory`](LibAccessory) | Reference to the associated accessory delegate.
-`params` | object | Accessory parameters.
+`params` | map | Accessory parameters.
 `params.name` | string | Service name.  Stored in the `name` property.
 `params.serviceName` | string | Class name of the associated `Service`.
 `params.subtype` | string | Subtype of the associated `Service`.
