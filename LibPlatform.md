@@ -33,7 +33,7 @@ Method | Modifier | Description
 [`warning()`](LibObject#warning) | final | Writes a formatted warning message to homebridge's standard error.
 
 #### `createCharacteristic()`
-Adds a custom HomeKit characteristic, `Characteristic[name]` to `Characteristic`.
+Adds a custom HomeKit characteristic, `Characteristic[name]`, to `Characteristic`.
 ```javascript
 LibPlatform.createCharacteristic(name, uuid, props, displayName = name)
 ```
