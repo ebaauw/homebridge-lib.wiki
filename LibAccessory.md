@@ -30,15 +30,31 @@ A subclass of `LibAccessory` may access these properties through `this.`_propert
 
 Method | Modifier | Description
 ------ | -------- | -----------
-`constructor()` | abstract | Initialise an instance of `LibAccessory`.
+[`constructor()`](#constructor) | abstract | Initialise an instance of `LibAccessory`.
 [`debug()`](LibObject#debug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
 [`emit()`](LibObject#emit) | final | Safely emits an event, catching any errors.
 [`error()`](LibObject#error) | final | Writes a formatted error message to homebridge's standard error.
 [`info()`](LibObject#info) | final | Writes a formatted log message to homebridge's standard output.
 [`newError()`](LibObject#newerror) | final | Returns a newly created [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error), initialised with a formatted message.
 [`on()`](LibObject#on) | final | Registers an event listener.
-[`onExit()`](#onexit) |  | Called just before NodeJS exits.
 [`warning()`](LibObject#warning) | final | Writes a formatted warning message to homebridge's standard error.
+
+#### `constructor()`
+Initialise an instance of `LibAccessory`.
+```javascript
+constructor(platform, props)
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+`platform` | `LibPlatform` | Reference to the platform plugin. Stored in the `platform` property.
+`params` | object | Accessory parameters.
+`params.firmware` | string | (optional) Accessory firmware revision.  Stored in the `firmware` property.
+`params.hardware` | string | (optional) Accessory hardware revision.  Stored in the `hardware` property.
+`params.id` | string | Accessory unique ID.  Stored in the `id` property.
+`params.manufacturer` | Y | string | Accessory manufacturer.  Stored in the `manufacturer` property.
+`params.model` | Y | string | Accessory model.  Stored in the `model` property.
+`params.name` | Y | string | Accessory name.  Stored in the `name` property.
+`params.software` | Y | string | (optional) Accessory software revision.  Stored in the `software` property.
 
 ### Events
 
