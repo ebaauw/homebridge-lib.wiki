@@ -21,7 +21,7 @@ Property | Set | Type | Description
 
 Method | Modifier | Description
 ------ | -------- | -----------
-[`constructor()`](#constructor) | abstract | Initialise an instance of `LibService`.
+[`constructor()`](#constructor) | | Initialise an instance of `LibService`.
 [`debug()`](LibObject#debug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
 [`emit()`](LibObject#emit) | final | Safely emits an event, catching any errors.
 [`error()`](LibObject#error) | final | Writes a formatted error message to homebridge's standard error.
