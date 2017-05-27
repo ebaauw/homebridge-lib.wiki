@@ -66,32 +66,43 @@ Parameter | Type | Description
 ### Events
 `LibPlatform` emits the following events to a plugin:
 
-Event | Parameters | Description
------ | ---------- | -----------
-`accessoryRestored` | `class`, `context` | Emitted when an accessory has been restored from persistent storage.
-`heartbeat` | `beat` | Emitted every second.
-`upnpDeviceAlive` | `address`, `message` | Emitted when a new UPnP device is found by the UPnP listener.
-`upnpDeviceFound` | `address`, `response` | Emitted when a new UPnP device is found by UPnP search.
+Event | Description
+----- | -----------
+[`accessoryRestored`](#accessoryrestored) | Emitted when an accessory has been restored from persistent storage.
+[`heartbeat`](#heartbeat) | Emitted every second.
+[`upnpDeviceAlive`](#upnpdevicealive) | Emitted when a new UPnP device is found by the UPnP listener.
+[`upnpDeviceFound`](#upnpdevicefound) | Emitted when a new UPnP device is found by UPnP search.
 
 #### `accessoryRestored`
 Emitted when an accessory has been restored from persistent storage.
-```javascript
-this.on('accessoryRestored', (class, context) => { /* ... */ });
-```
+
 Parameter | Type | Description
 --------- | ---- | -----------
-`class` | string | The name of the accessory's class, which is a subclass of [`LibAccessory`](LibAccessory).
-`context` | object | The accessory's `context` property.
+`class` | string | The name of the class of the accessory.  This is a subclass of [`LibAccessory`](LibAccessory).
+`context` | object | The persisted `context` property of the accessory.
 
 #### `heartbeat`
 Emitted every second.
-```javascript
-this.on('heartbeat', (beat) => { /* ... */ });
-```
+
 Parameter | Type | Description
 --------- | ---- | -----------
-`beat` | integer | This heartbeat's sequence number.
+`beat` | integer | This sequence number for this heartbeat.
 
+#### `upnpDeviceAlive`
+Emitted when a new UPnP device is found by the UPnP listener.
+
+Parameter | Type | Description
+--------- | ---- | -----------
+`ipaddress` | string | The IP address of the device.
+`message` | object | The `ssdp:alive` message sent by the device.
+
+#### `upnpDeviceFound`
+Emitted when a new UPnP device is found by UPnP search.
+
+Parameter | Type | Description
+--------- | ---- | -----------
+`ipaddress ` | string | The IP address of the device.
+`response` | object | The response the device sent to the UPnP search request.
 
 ## Homebridge Interface
 `LibPlatform` uses the following methods and events to interact with homebridge.
@@ -122,7 +133,7 @@ constructor(log, configJson, homebridge)
 Parameter | Type | Description
 --------- | ---- | -----------
 `log` | [`Logger`](https://github.com/nfarina/homebridge/blob/master/lib/logger.js) | A reference to the logger homebridge created for the plugin.
-`config` | object | The object corresponding to this plugin from the `platforms` array in `config.json`.
+`config` | object | The `config.json` object corresponding to this plugin.  This is the object in the `platforms` array whose `name` matches the platform name passed to `loadPlatform()`.
 `homebridge` | class | A reference to the homebridge [API](https://github.com/nfarina/homebridge/blob/master/lib/api.js).
 
 #### `loadPlatform()`
