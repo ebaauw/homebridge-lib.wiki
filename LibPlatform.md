@@ -10,11 +10,11 @@ This section describes the public properties, methods, and events `LibPlatform` 
 
 Property | Set | Type | Description
 -------- | --- | ---- | -----------
-`Accessory` | | class | [`Accessory`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS). <br>Inherited through [`LibObject`](LibObject#properties).
-`Characteristic` | | class | [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS). <br>Inherited through [`LibObject`](LibObject#properties).
-`Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS). <br>Inherited through [`LibObject`](LibObject#properties).
-`name` | Y | string | Empty, as homebridge already includes the plugin name in messages. <br>Inherited from [`LibObject`](LibObject).
-`platform` | | `LibPlatform` | Reference to `this`. <br>Inherited from [`LibObject`](LibObject#properties).
+`Accessory` | | class | [`Accessory`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
+`Characteristic` | | class | [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
+`Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
+`name` | Y | string | Empty, as homebridge already includes the plugin name in messages.
+`platform` | | `LibPlatform` | Reference to `this`.
 
 ### Methods
 `LibPlatform` provides the following public methods:
@@ -23,13 +23,13 @@ Method | Modifier | Description
 ------ | -------- | -----------
 [`createCharacteristic()`](#createcharacteristic) | `static` final | Create a custom `Characteristic`.
 [`createService()`](#createservice) | `static` final | Create a custom `Service`.
-[`debug()`](LibObject#debug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`. <br>Inherited from [`LibObject`](LibObject).
-[`emit()`](LibObject#emit) | final | Safely emits an event, catching any errors. <br>Inherited from [`LibObject`](LibObject).
-[`error()`](LibObject#error) | final | Writes a formatted error message to homebridge's standard error. <br>Inherited from [`LibObject`](LibObject).
-[`info()`](LibObject#info) | final | Writes a formatted log message to homebridge's standard output. <br>Inherited from [`LibObject`](LibObject).
-[`newError()`](LibObject#newerror) | final | Returns a newly created [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error), initialised with a formatted message. <br>Inherited from [`LibObject`](LibObject).
-[`on()`](LibObject#on) | final | Registers an event listener.  <br>Inherited from [`LibObject`](LibObject).
-[`warning()`](LibObject#warning) | final | Writes a formatted warning message to homebridge's standard error. <br>Inherited from [`LibObject`](LibObject).
+[`debug()`](LibObject#debug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
+[`emit()`](LibObject#emit) | final | Safely emits an event, catching any errors.
+[`error()`](LibObject#error) | final | Writes a formatted error message to homebridge's standard error.
+[`info()`](LibObject#info) | final | Writes a formatted log message to homebridge's standard output.
+[`newError()`](LibObject#newerror) | final | Returns a newly created [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error), initialised with a formatted message.
+[`on()`](LibObject#on) | final | Registers an event listener.
+[`warning()`](LibObject#warning) | final | Writes a formatted warning message to homebridge's standard error.
 
 [`debug()`](LibObject#debug) | final | Inherited from [`LibObject`](LibObject).
 `emit()` | final | Inherited from [`LibObject`](LibObject).
