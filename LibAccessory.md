@@ -20,7 +20,7 @@ Property | Set | Type | Description
 `manufacturer` | Y | string | Accessory manufacturer.  Exposed as `Manufacturer` in the `Accessory Information` service.
 `model` | Y | string | Accessory model.  Exposed as `Model` in the Accessory Information service.
 `name` | Y | string | Accessory name.
-`platform` | | `LibPlatform` | Reference to `this`.
+`platform` | | `LibPlatform` | Reference to the platform plugin.
 `software` | Y | string | Accessory software revision.  Exposed as `Software Revision` in the `Accessory Information` service.
 
 A subclass of `LibAccessory` may access these properties through `this.`_property_.
@@ -28,19 +28,17 @@ A subclass of `LibAccessory` may access these properties through `this.`_propert
 ### Methods
 `LibPAccessory` provides the following public methods:
 
-Method | Parameters | Modifier | Description
------- | --------- | --- | -----------
-`constructor()` | `platform`, `request` | abstract | Initialise an instance of `LibAccessory` for `LibPlatform` `platform` and an accessory specified by `request`.  If a `PlatformAccessory` for `request` was already created or loaded, it is linked to this `LibAccessory` instance.  Otherwise, a `PlatformAccessory` is created from `request`. <br>Extended from [`LibObject`](LibObject).
-`debug()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
-`error()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
-`emit()` | `eventName`, ... | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter) through [`LibObject`](LibObject).
-`info()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
-`msg()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
-`newError()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
-`on()` | `eventName`, `listener` | final | Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
-`warning()` | `msg`, ... | final | Inherited from [`LibObject`](LibObject).
-
-A subclass of `LibAccessory` may call these methods through `this.`_method_`()`.  Abstract methods must be extended by the subclass.  Final methods must not be extended.  An extended method must invoke `super.`_method_`()` before doing anything else.
+Method | Modifier | Description
+------ | -------- | -----------
+`constructor()` | abstract | Initialise an instance of `LibAccessory`.
+[`debug()`](LibObject#debug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
+[`emit()`](LibObject#emit) | final | Safely emits an event, catching any errors.
+[`error()`](LibObject#error) | final | Writes a formatted error message to homebridge's standard error.
+[`info()`](LibObject#info) | final | Writes a formatted log message to homebridge's standard output.
+[`newError()`](LibObject#newerror) | final | Returns a newly created [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error), initialised with a formatted message.
+[`on()`](LibObject#on) | final | Registers an event listener.
+[`onExit()`](#onexit) |  | Called just before NodeJS exits.
+[`warning()`](LibObject#warning) | final | Writes a formatted warning message to homebridge's standard error.
 
 ### Events
 
