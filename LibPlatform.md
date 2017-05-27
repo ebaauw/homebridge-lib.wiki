@@ -113,7 +113,7 @@ Parameter | Type | Description
 Method | Modifier | Description
 ------ | -------- | -----------
 [`configureAccessory()`](#configureaccessory) | final | Called by homebridge after restoring an accessory from persistent storage.
-[`constructor()`](#constructor) | abstract | Called by homebridge to initialise the platform plugin.
+[`constructor()`](#constructor) | | Called by homebridge to initialise the platform plugin.
 [`loadPlatform()`](#loadplatform) | final | Called by homebridge (through `index.js`) to load the platform plugin.
 
 #### `configureAccessory()`
