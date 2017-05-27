@@ -41,7 +41,7 @@ Parameter | Type | Description
 --------- | ---- | -----------
 `name` | string | The name for the custom characteristic.
 `uuid` | string | The UUID for the custom characteristic.
-`props` | object | The properties for the custom characteristic.
+`props` | map | The properties for the custom characteristic.
 `props.format` | string | Format of the characteristic value.  See [`Characteristic.Formats`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js#L63).
 `props.unit` | string | Unit of the characteristic value.  See [`Characteristic.Units`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js#L79).
 `props.maxValue` | number | Maximum allowed value for the characteristic.
@@ -79,7 +79,7 @@ Emitted when an accessory has been restored from persistent storage.
 Parameter | Type | Description
 --------- | ---- | -----------
 `class` | string | The name of the class of the accessory.  This is a subclass of [`LibAccessory`](LibAccessory).
-`context` | object | The persisted `context` property of the accessory.
+`context` | map | The persisted `context` property of the accessory.
 
 #### `heartbeat`
 Emitted every second.
@@ -94,7 +94,7 @@ Emitted when a new UPnP device is found by the UPnP listener.
 Parameter | Type | Description
 --------- | ---- | -----------
 `ipaddress` | string | The IP address of the device.
-`message` | object | The `ssdp:alive` message sent by the device.
+`message` | map | The `ssdp:alive` message sent by the device.
 
 #### `upnpDeviceFound`
 Emitted when a new UPnP device is found by UPnP search.
@@ -102,7 +102,7 @@ Emitted when a new UPnP device is found by UPnP search.
 Parameter | Type | Description
 --------- | ---- | -----------
 `ipaddress ` | string | The IP address of the device.
-`response` | object | The response the device sent to the UPnP search request.
+`response` | map | The response the device sent to the UPnP search request.
 
 ## Homebridge Interface
 `LibPlatform` uses the following methods and events to interact with homebridge.
@@ -133,7 +133,7 @@ constructor(log, configJson, homebridge)
 Parameter | Type | Description
 --------- | ---- | -----------
 `log` | [`Logger`](https://github.com/nfarina/homebridge/blob/master/lib/logger.js) | A reference to the logger homebridge created for the plugin.
-`config` | object | The `config.json` object corresponding to this plugin.  This is the object in the `platforms` array whose `name` matches the platform name passed to `loadPlatform()`.
+`config` | map | The `config.json` map corresponding to this plugin.  This is the map in the `platforms` array whose `name` value matches the platform name passed to `loadPlatform()`.
 `homebridge` | class | A reference to the homebridge [API](https://github.com/nfarina/homebridge/blob/master/lib/api.js).
 
 #### `loadPlatform()`
@@ -144,7 +144,7 @@ static loadPlatform(homebridge, packageJson, name, Platform)
 Parameter | Type | Description
 --------- | ---- | -----------
 `homebridge` | class | A reference to the homebridge [`API`](https://github.com/nfarina/homebridge/blob/master/lib/api.js).
-`packageJson` | object | The contents of the plugin's `package.json` file.
+`packageJson` | map | The contents of the plugin's `package.json` file.
 `name` | string | Platform name (as used in `config.json`).
 `Platform` | `LibPlatform` | A reference to the platform constructor.
 
