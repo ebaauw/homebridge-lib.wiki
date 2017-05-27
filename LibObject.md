@@ -38,17 +38,48 @@ return value | `LibObject` | Newly created `LibObject` instance.
 `params` | object | Object parameters.
 `params.name` | string | Object name.  Stored in `name` property.
 
-#### Error Messages
+#### `debug()`
+Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
+```javascript
+this.debug(msg, ...)
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+`msg, ...` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
 
+#### `emit()`
+Safely emits an event, catching any errors.  Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+```javascript
+this.emit(eventName, ...args);
+```
+
+#### `error()`
+Writes a formatted error message to homebridge's standard error.
 ```javascript
 this.error(msg, ...args)
-this.warning(msg, ...args)
-this.info(msg, ...args)
-this.debug(msg, ...args)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
 `msg` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
+`...args` | | Arguments
+
+#### `error()`
+Writes a formatted error message to homebridge's standard error.
+```javascript
+this.error(msg, ...)
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+`msg, ...` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
+
+#### `info()`
+Writes a formatted log message to homebridge's standard output.
+```javascript
+this.error(msg, ...)
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+`msg, ...` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
 
 ### Events
 
