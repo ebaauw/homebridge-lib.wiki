@@ -2,12 +2,18 @@
 
 `LibObject` extends [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 
+## Plugin Interface
+This section describes the public properties, methods, and events `LibObject` exposes to an actual homebridge platform plugin.
+
+### Properties
+`LibObject` provides the following public properties:
+
 Property | Set | Type | Description
 -------- | --- | ---- | -----------
 `Accessory` | | class | [`Accessory`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `Characteristic` | | class | [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
-`name` | Y | string | Object name.
+`name` | Y | string | Object name, used when formatting messages by `debug()`, `error()`, `info()` and `warning()`. 
 `platform` | | [`LibPlatform`](./LibPlatform) | Reference to object's platform.
 
 ### Methods
