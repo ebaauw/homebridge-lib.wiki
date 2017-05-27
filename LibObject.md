@@ -14,7 +14,7 @@ Property | Set | Type | Description
 `Characteristic` | | class | [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `name` | Y | string | Object name, used when formatting messages by `debug()`, `error()`, `info()` and `warning()`. 
-`platform` | | [`LibPlatform`](LibPlatform) | Reference to object's platform.
+`platform` | | [`LibPlatform`](LibPlatform) | Reference to the platform plugin.
 
 ### Methods
 `LibObject` provides the following public methods:
