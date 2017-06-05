@@ -18,10 +18,11 @@ Property | Set | Type | Description
 `hardware` | Y | string | Accessory hardware revision.  Exposed as `Hardware Revision` in the `Accessory Information` service.
 `id` | | string | Accessory unique ID.  Exposed as `Serial Number` in the `Accessory Information` service.  The homebridge-lib library uses this to identify the accessory.  The HomeKit accessory UUID is based on this.  It's value must remain constant over time, so use device serial number or or mac address.
 `manufacturer` | Y | string | Accessory manufacturer.  Exposed as `Manufacturer` in the `Accessory Information` service.
-`model` | Y | string | Accessory model.  Exposed as `Model` in the Accessory Information service.
-`name` | Y | string | Accessory name.
+`model` | Y | string | Accessory model.  Exposed as `Model` in the `Accessory Information` service.
+`name` | Y | string | Accessory name.  Exposed as `Name` in the `Accessory Information` service.
 `platform` | | `LibPlatform` | Reference to the platform plugin.
 `software` | Y | string | Accessory software revision.  Exposed as `Software Revision` in the `Accessory Information` service.
+`storagePath` | | string | Path for homebridge user files. <br>Typically `~/.homebridge`.
 
 A subclass of `LibAccessory` may access these properties through `this.`_property_.
 
