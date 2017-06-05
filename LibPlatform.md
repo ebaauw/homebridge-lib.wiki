@@ -48,7 +48,7 @@ Parameter | Type | Description
 `props.minValue` | number | Minimum allowed value for the characteristic.
 `props.minStep` | number | Step value for the characteristic.
 `props.validValues` | array | Valid values for the characteristic.
-`props.perms` | array of string | Characteristic permissions.  See [`Characteristic.Perms`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js#L89).
+`props.perms` | array | Characteristic permissions.  See [`Characteristic.Perms`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js#L89).
 `displayName` | string | The name for the custom characteristics, as displayed in HomeKit apps.  Defaults to `name`.
 
 #### `createService()`
@@ -60,8 +60,8 @@ Parameter | Type | Description
 --------- | ---- | -----------
 `name` | string | The name for the custom service.
 `uuid` | string | The UUID for the custom service.
-`characteristics` | array of class | The mandatory characteristics for the custom service.
-`optionalCharacteristics` | array of class | The optional characteristics for the custom service.
+`characteristics` | array | The mandatory characteristics for the custom service.
+`optionalCharacteristics` | array | The optional characteristics for the custom service.
 
 ### Events
 `LibPlatform` emits the following events:
