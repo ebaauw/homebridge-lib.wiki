@@ -16,3 +16,39 @@ Property | Set | Type | Description
 `name` | Y | string | Service name. <br>Exposed as `Name`.
 `platform` | | `LibPlatform` | Reference to the platform plugin.
 `storagePath` | | string | Path for homebridge user files. <br>Typically `~/.homebridge`.
+
+### Methods
+`LibService` provides the following public methods:
+
+Method | Modifier | Description
+------ | -------- | -----------
+[`constructor()`](#constructor) | | Initialise an instance of `LibCharacteristic`.
+[`debug()`](LibObject#debug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
+[`emit()`](LibObject#emit) | final | Safely emits an event, catching any errors.
+[`error()`](LibObject#error) | final | Writes a formatted error message to homebridge's standard error.
+[`info()`](LibObject#info) | final | Writes a formatted log message to homebridge's standard output.
+[`newError()`](LibObject#newerror) | final | Returns a newly created [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error), initialised with a formatted message.
+[`on()`](LibObject#on) | final | Registers an event listener.
+[`warning()`](LibObject#warning) | final | Writes a formatted warning message to homebridge's standard error.
+
+#### `constructor()`
+Initialise an instance of `LibCharacteristic`.
+```javascript
+constructor(parent, params)
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+`parent` | [`LibService`](LibService) | Reference to the associated service delegate.
+`params` | map | Characteristic parameters.
+`params.charName` | string | Characteristic name.
+`params.default` | _(depends)_ | Default value in case the characteristic is newly created. <br>The type depends on the characteristic.
+`params.key` | string | Name for the associated property in `parent`.
+`params.unit` | string | Subtype of the associated `Service`.
+`params.value` | _(depends)_ | Value for the characteristic. <br>The type depends on the characteristic.
+
+### Events
+`LibCharacteristic` emits the following events:
+
+Event | Description
+----- | -----------
+`didSet` | Emitted when the characteristics was changed from HomeKit.
