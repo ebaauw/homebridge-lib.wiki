@@ -47,16 +47,16 @@ constructor(platform, params)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
-`platform` | [`LibPlatform`](LibPlatform) | Reference to the platform plugin. Stored in the `platform` property.
+`platform` | [`LibPlatform`](LibPlatform) | Reference to the platform plugin. <br>Stored in the `platform` property.
 `params` | map | Accessory parameters.
-`params.category` | number | Accessory category.  See [`Accessory.Categories`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js#L85).
-`params.firmware` | string | (optional) Accessory firmware revision.  Stored in the `firmware` property.
-`params.hardware` | string | (optional) Accessory hardware revision.  Stored in the `hardware` property.
-`params.id` | string | Accessory unique ID.  Stored in the `id` property.
-`params.manufacturer` | string | Accessory manufacturer.  Stored in the `manufacturer` property.
-`params.model` | string | Accessory model.  Stored in the `model` property.
-`params.name` | string | Accessory name.  Stored in the `name` property.
-`params.software` | string | (optional) Accessory software revision.  Stored in the `software` property.
+`params.category` | number | Accessory category. <br>See [`Accessory.Categories`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js#L85).
+`params.firmware` | string | (optional) Accessory firmware revision. <br>Stored in the `firmware` property.
+`params.hardware` | string | (optional) Accessory hardware revision. <br>Stored in the `hardware` property.
+`params.id` | string | Accessory unique ID. <br>Stored in the `id` property.
+`params.manufacturer` | string | Accessory manufacturer. <br>Stored in the `manufacturer` property.
+`params.model` | string | Accessory model. <br>Stored in the `model` property.
+`params.name` | string | Accessory name. <br>Stored in the `name` property.
+`params.software` | string | (optional) Accessory software revision. <br>Stored in the `software` property.
 
 ### Events
 `LibAccessory` emits the following events:
