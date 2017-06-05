@@ -14,14 +14,14 @@ Property | Set | Type | Description
 `Characteristic` | | class | [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `context` | | map | Accessory context.  Persisted across homebridge sessions.
-`firmware` | Y | string | Accessory firmware revision.  Exposed as `Firmware Revision` in the `Accessory Information` service.
-`hardware` | Y | string | Accessory hardware revision.  Exposed as `Hardware Revision` in the `Accessory Information` service.
-`id` | | string | Accessory unique ID.  Exposed as `Serial Number` in the `Accessory Information` service.  The homebridge-lib library uses this to identify the accessory.  The HomeKit accessory UUID is based on this.  It's value must remain constant over time, so use device serial number or or mac address.
-`manufacturer` | Y | string | Accessory manufacturer.  Exposed as `Manufacturer` in the `Accessory Information` service.
-`model` | Y | string | Accessory model.  Exposed as `Model` in the `Accessory Information` service.
-`name` | Y | string | Accessory name.  Exposed as `Name` in the `Accessory Information` service.
+`firmware` | Y | string | Accessory firmware revision. <br>Exposed as `Firmware Revision` in the `Accessory Information` service.
+`hardware` | Y | string | Accessory hardware revision. <br>Exposed as `Hardware Revision` in the `Accessory Information` service.
+`id` | | string | Accessory unique ID. <br>Exposed as `Serial Number` in the `Accessory Information` service. <br>The homebridge-lib library uses this to identify the accessory.  The HomeKit accessory UUID is based on this.  It's value must remain constant over time, so use the device serial number or mac address instead of the name or IP address.
+`manufacturer` | Y | string | Accessory manufacturer. <br>Exposed as `Manufacturer` in the `Accessory Information` service.
+`model` | Y | string | Accessory model. <br>Exposed as `Model` in the `Accessory Information` service.
+`name` | Y | string | Accessory name. <br>Exposed as `Name` in the `Accessory Information` service.
 `platform` | | `LibPlatform` | Reference to the platform plugin.
-`software` | Y | string | Accessory software revision.  Exposed as `Software Revision` in the `Accessory Information` service.
+`software` | Y | string | Accessory software revision. <br>Exposed as `Software Revision` in the `Accessory Information` service.
 `storagePath` | | string | Path for homebridge user files. <br>Typically `~/.homebridge`.
 
 A subclass of `LibAccessory` may access these properties through `this.`_property_.
