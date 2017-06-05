@@ -46,5 +46,18 @@ Parameter | Type | Description
 `params.serviceName` | string | Class name of the associated `Service`.
 `params.subtype` | string | Subtype of the associated `Service`.
 
+
 ### Events
-`LibService` doesn't emit any events.
+`LibService` emits the following events:
+
+Event | Description
+----- | -----------
+[`didSet`](#didset) | Emitted when a characteristic value was changed from HomeKit.
+
+#### `didSet`
+Emitted when a characteristic value was changed from HomeKit.
+
+Parameter | Type | Description
+--------- | ---- | -----------
+`key` | string | The name of the associated property in `parent`.
+`value` | _(depends)_ | The new value of the characteristic.
