@@ -15,7 +15,7 @@ Property | Set | Type | Description
 `Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `name` | Y | string | Object name, used when formatting messages by `debug()`, `error()`, `info()` and `warning()`. 
 `platform` | | [`LibPlatform`](LibPlatform) | Reference to the platform plugin.
-`storagePath` | | string | Homebridge's user storage directory (typically `~/.homebridge`, but can be overwritten by the `-U` option).
+`storagePath` | | string | Path for homebridge user files (typically `~/.homebridge`, but can be overwritten by `homebridge -U path`).
 
 ### Methods
 `LibObject` provides the following public methods:
