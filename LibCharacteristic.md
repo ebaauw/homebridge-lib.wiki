@@ -1,4 +1,4 @@
-`LibCharacteristic` is an abstract superclass that handles the interaction with a HAP-NodeJS [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) for a homebridge dynamic platform plugin.  An actual homebridge platform plugin creates, per attribute type to be exposed to HomeKit, a subclass of `LibCharacteristic`, to handle the interaction with the resource.
+`LibCharacteristic` is an abstract superclass that handles the interaction with a HAP-NodeJS [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) for a homebridge dynamic platform plugin.  An actual homebridge platform plugin creates, per attribute type to be exposed to HomeKit, a subclass of `LibCharacteristic`, to handle the interaction with the attribute.
 
 `LibCharacteristic` extends [`LibObject`](LibObject), which extends [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
 
