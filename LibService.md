@@ -13,7 +13,7 @@ Property | Set | Type | Description
 `Accessory` | | class | [`Accessory`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `Characteristic` | | class | [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
-`name` | Y | string | Service name.
+`name` | Y | string | Service name. <br>Exposed as `Name`.
 `platform` | | `LibPlatform` | Reference to `this`.
 `storagePath` | | string | Path for homebridge user files. <br>Typically `~/.homebridge`.
 
@@ -42,7 +42,7 @@ Parameter | Type | Description
 --------- | ---- | -----------
 `parent` | [`LibAccessory`](LibAccessory) | Reference to the associated accessory delegate.
 `params` | map | Accessory parameters.
-`params.name` | string | Service name.  Stored in the `name` property.
+`params.name` | string | Service name. <br>Stored in the `name` property.
 `params.serviceName` | string | Class name of the associated `Service`.
 `params.subtype` | string | Subtype of the associated `Service`.
 
