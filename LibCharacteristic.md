@@ -51,4 +51,12 @@ Parameter | Type | Description
 
 Event | Description
 ----- | -----------
-`didSet` | Emitted when the characteristics was changed from HomeKit.
+`didSet` | Emitted when the characteristic value was changed from HomeKit.
+
+#### `didSet`
+Emitted when the characteristic value was changed from HomeKit.
+
+Parameter | Type | Description
+--------- | ---- | -----------
+`key` | string | The name of the associated property in `parent`.
+`value` | _(depends)_ | The new characteristic value.
