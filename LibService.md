@@ -14,7 +14,7 @@ Property | Set | Type | Description
 `Characteristic` | | class | [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `name` | Y | string | Service name. <br>Exposed as `Name`.
-`platform` | | `LibPlatform` | Reference to `this`.
+`platform` | | `LibPlatform` | Reference to the platform plugin.
 `storagePath` | | string | Path for homebridge user files. <br>Typically `~/.homebridge`.
 
 ### Methods
