@@ -15,6 +15,7 @@ Property | Set | Type | Description
 `Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `name` | Y | string | Service name.
 `platform` | | `LibPlatform` | Reference to `this`.
+`storagePath` | | string | Path for homebridge user files. <br>Typically `~/.homebridge`.
 
 ### Methods
 `LibService` provides the following public methods:
