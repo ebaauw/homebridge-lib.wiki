@@ -51,7 +51,7 @@ Parameter | Type | Description
 
 Event | Description
 ----- | -----------
-`didSet` | Emitted when the characteristic value was changed from HomeKit.
+[`didSet`](#didSet) | Emitted when the characteristic value was changed from HomeKit.
 
 #### `didSet`
 Emitted when the characteristic value was changed from HomeKit.
