@@ -45,18 +45,3 @@ Parameter | Type | Description
 `params.key` | string | Name for the associated property in `parent`.
 `params.unit` | string | Subtype of the associated `Service`.
 `params.value` | _(depends)_ | Value for the characteristic. <br>The type depends on the characteristic.
-
-### Events
-`LibCharacteristic` emits the following events:
-
-Event | Description
------ | -----------
-[`didSet`](#didset) | Emitted when the characteristic value was changed from HomeKit.
-
-#### `didSet`
-Emitted when the characteristic value was changed from HomeKit.
-
-Parameter | Type | Description
---------- | ---- | -----------
-`key` | string | The name of the associated property in `parent`.
-`value` | _(depends)_ | The new characteristic value.
