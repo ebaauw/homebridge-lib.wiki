@@ -66,7 +66,7 @@ Event | Description
 `identify` | Emitted when `Identify` in the `Accessory Information` service is selected.
 
 ## Homebridge Interface
-`LibPlatform` uses the following events to interact with homebridge.
+`LibAccessory` uses the following events to interact with homebridge.
 
 ### Events
 `LibAccessory` handles the following events from homebridge:
