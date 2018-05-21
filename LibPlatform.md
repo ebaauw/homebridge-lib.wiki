@@ -1,6 +1,6 @@
 `LibPlatform` is an abstract superclass that handles the interaction with homebridge for a dynamic platform plugin.  An actual homebridge platform plugin creates a (final) subclass of `LibPlatform`, extending it to discover the devices to be exposed to HomeKit.
 
-`LibPlatform` extends [`LibObject`](LibObject), which extends [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+`LibPlatform` extends [`LibObject`](LibObject), which extends [`EventEmitter`](https://nodejs.org/dist/latest-v8.x/docs/api/events.html#events_class_eventemitter).
 
 ## Plugin Interface
 This section describes the public properties, methods, and events `LibPlatform` exposes to an actual homebridge platform plugin.
@@ -12,7 +12,9 @@ Property | Set | Type | Description
 -------- | --- | ---- | -----------
 `Accessory` | | class | [`Accessory`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
 `Characteristic` | | class | [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
+`PlatformAccessory` | | class | [`PlatformAccessory`](https://github.com/nfarina/homebridge/blob/master/lib/platformAccessory.js) from [homebridge](https://github.com/nfarina/homebridge).
 `Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
+`homebridge` | | class | [`API`](https://github.com/nfarina/homebridge/blob/master/lib/api.js) class from [homebridge](https://github.com/nfarina/homebridge).
 `name` | Y | string | Empty, as homebridge already includes the plugin name in messages.
 `platform` | | `LibPlatform` | Reference to `this`.
 
@@ -21,57 +23,33 @@ Property | Set | Type | Description
 
 Method | Modifier | Description
 ------ | -------- | -----------
-[`createCharacteristic()`](#createcharacteristic) | `static` final | Create a custom `Characteristic`.
-[`createService()`](#createservice) | `static` final | Create a custom `Service`.
 [`debug()`](LibObject#debug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
 [`emit()`](LibObject#emit) | final | Safely emits an event, catching any errors.
 [`error()`](LibObject#error) | final | Writes a formatted error message to homebridge's standard error.
-[`info()`](LibObject#info) | final | Writes a formatted log message to homebridge's standard output.
+[`fatal()`](LibObject#error) | final | Writes a formatted error message to homebridge's standard error.
+[`log()`](LibObject#info) | final | Writes a formatted log message to homebridge's standard output.
 [`newError()`](LibObject#newerror) | final | Returns a newly created [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error), initialised with a formatted message.
-[`on()`](LibObject#on) | final | Registers an event listener.
 [`onExit()`](#onexit) |  | Called just before NodeJS exits.
-[`warning()`](LibObject#warning) | final | Writes a formatted warning message to homebridge's standard error.
-
-#### `createCharacteristic()`
-Adds a custom HomeKit characteristic, `Characteristic[name]`, to `Characteristic`.
-```javascript
-static createCharacteristic(name, uuid, props, displayName = name)
-```
-Parameter | Type | Description
---------- | ---- | -----------
-`name` | string | The name for the custom characteristic.
-`uuid` | string | The UUID for the custom characteristic.
-`props` | map | The properties for the custom characteristic.
-`props.format` | string | Format of the characteristic value.  See [`Characteristic.Formats`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js#L63).
-`props.unit` | string | Unit of the characteristic value.  See [`Characteristic.Units`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js#L79).
-`props.maxValue` | number | Maximum allowed value for the characteristic.
-`props.minValue` | number | Minimum allowed value for the characteristic.
-`props.minStep` | number | Step value for the characteristic.
-`props.validValues` | array | Valid values for the characteristic.
-`props.perms` | array | Characteristic permissions.  See [`Characteristic.Perms`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js#L89).
-`displayName` | string | The name for the custom characteristics, as displayed in HomeKit apps.  Defaults to `name`.
-
-#### `createService()`
-Adds a custom HomeKit service, `Service[name]`, to `Service`.
-```javascript
-static createService(id, uuid, characteristics, optionalCharacteristics)
-```
-Parameter | Type | Description
---------- | ---- | -----------
-`name` | string | The name for the custom service.
-`uuid` | string | The UUID for the custom service.
-`characteristics` | array | The mandatory characteristics for the custom service.
-`optionalCharacteristics` | array | The optional characteristics for the custom service.
+[`warn()`](LibObject#warning) | final | Writes a formatted warning message to homebridge's standard error.
 
 ### Events
 `LibPlatform` emits the following events:
 
 Event | Description
 ----- | -----------
+[`accessoryCleanedUp`](#accessorycleanedup) | Emitted when an accessory has been removed from peristent storage.
 [`accessoryRestored`](#accessoryrestored) | Emitted when an accessory has been restored from persistent storage.
 [`heartbeat`](#heartbeat) | Emitted every second.
 [`upnpDeviceAlive`](#upnpdevicealive) | Emitted when a new UPnP device is found by the UPnP listener.
 [`upnpDeviceFound`](#upnpdevicefound) | Emitted when a new UPnP device is found by UPnP search.
+
+#### `accessoryCleanedUp`
+Emitted when an accessory has been removed from persistent storage.
+
+Parameter | Type | Description
+--------- | ---- | -----------
+`className` | string | The name of the class of the accessory.  This is a subclass of [`LibAccessory`](LibAccessory).
+`context` | map | The persisted `context` property of the accessory.
 
 #### `accessoryRestored`
 Emitted when an accessory has been restored from persistent storage.

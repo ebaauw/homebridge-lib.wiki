@@ -1,9 +1,9 @@
 To use `LibPlatform`, create a `lib/MyPlatform.js` module that exposes your platform class as a subclass of `LibPlatform`:
 ```javascript
-const LibPlatform = require('LibPlatform');
+const homebridgeLib = require('homebridge-lib');
 
-// Called by homebridge when initialising the plugin.
-class MyPlatform extends LibPlatform {
+// Called by homebridge when initialising the plugin from config.json.
+module.exports = class MyPlatform extends homebridgeLib.LibPlatform {
   constructor(log, configJson, homebridge) {
     super(log, configJson, homebridge);
     // Setup MyPlatform.
@@ -13,7 +13,7 @@ class MyPlatform extends LibPlatform {
 
 Attribute | Description
 --------- | -----------
-`config` | 
+`config` |
 `config.maxAccessories` | Maximum number of HomeKit accessories per HomeKit bridge (99).
 `config.maxServices` | Maximum number of HomeKit services per HomeKit accessory (99).
 `config.name` | The platform name, as specified in `index.js` and used in `config.json`.
