@@ -1,6 +1,7 @@
-`LibObject` is an abstract superclass that serves as a base class for the other homebridge-lib classes.  It provides basic functionality for logging and error handling, common to [`LibPlatform`](LibPlatform), [`LibAccessory`](LibAccessory), [`LibService`](LibService), and [`LibCharacteristic`](LibCharacteristic).
+# `LibObject`
+`LibObject` is an abstract superclass that serves as a base class for other homebridge-lib classes.  It provides basic functionality for logging and error handling, common to [`LibPlatform`](LibPlatform), [`LibAccessory`](LibAccessory), [`LibService`](LibService), and [`LibCharacteristic`](LibCharacteristic).
 
-`LibObject` extends [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_class_eventemitter).
+`LibObject` extends [`EventEmitter`](https://nodejs.org/dist/latest-v8.x/docs/api/events.html#events_class_eventemitter).
 
 ## Plugin Interface
 This section describes the public properties, methods, and events `LibObject` exposes to an actual homebridge platform plugin.
@@ -10,12 +11,36 @@ This section describes the public properties, methods, and events `LibObject` ex
 
 Property | Set | Type | Description
 -------- | --- | ---- | -----------
-`Accessory` | | class | [`Accessory`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Accessory.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
-`Characteristic` | | class | [`Characteristic`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Characteristic.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
-`Service` | | class | [`Service`](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/Service.js) from [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS).
-`name` | Y | string | Object name, used when formatting messages by `debug()`, `error()`, `info()` and `warning()`. 
+[`Accessory`](#propertyaccessory) | | map | Provides access to HomeKit accessories.
+[`Characteristic`](#propertycharacteristic) | | map | Provides access to standard and custom HomeKit characteristics.
+[`Service`](#propertyservice) | | map | Provides my custom Services and Characteristics, see [`MyHomeKitTypes`](MyHomeKitTypes).
+`name` | Y | string | Name to be prepended to messages issued by `debug()`, `error()`, `fatal()`, `log()`, and `warn()` methods.
 `platform` | | [`LibPlatform`](LibPlatform) | Reference to the platform plugin.
-`storagePath` | | string | Path for homebridge user files. <br>Typically `~/.homebridge`.
+
+#### Property `Accessory`
+This property provides access to HomeKit accessories.
+
+Key | Type | Description
+--- | ---- | -----------
+`hap` | class | `Accessory` from [`HAP-NodeJS`](https://github.com/KhaosT/HAP-NodeJS).
+
+#### Property `Characteristic`
+This property provides access to standard and custom HomeKit characteristics.
+
+Key | Type | Description
+--- | ---- | -----------
+`hap` | | `Characteristic` from [`HAP-NodeJS`](https://github.com/KhaosT/HAP-NodeJS).
+`eve` | map | Custom characteristics used by the [Eve](https://www.evehome.com/en/eve-app) app, see [`EveHomeKitTypes`](EveHomeKitTypes).  The value for each key is a subtype of `Characteristic` from [`HAP-NodeJS`](https://github.com/KhaosT/HAP-NodeJS).
+`my` | map | My own collection of custom characteristics, see [`MyHomeKitTypes`](MyHomeKitTypes).  The value for each key is a subtype of `Characteristic` from [`HAP-NodeJS`](https://github.com/KhaosT/HAP-NodeJS).
+
+#### Property `Service`
+This property provides access to standard and custom HomeKit services.
+
+Key | Type | Description
+--- | ---- | -----------
+`hap` | | `Service` from [`HAP-NodeJS`](https://github.com/KhaosT/HAP-NodeJS).
+`eve` | map | Custom services used by the [Eve](https://www.evehome.com/en/eve-app) app, see [`EveHomeKitTypes`](EveHomeKitTypes).  The value for each key is a subtype of `Service` from [`HAP-NodeJS`](https://github.com/KhaosT/HAP-NodeJS).
+`my` | map | My own collection of custom services, see [`MyHomeKitTypes`](MyHomeKitTypes).  The value for each key is a subtype of `Service` from [`HAP-NodeJS`](https://github.com/KhaosT/HAP-NodeJS).
 
 ### Methods
 `LibObject` provides the following public methods:
@@ -23,13 +48,12 @@ Property | Set | Type | Description
 Method | Modifier | Description
 ------ | -------- | -----------
 [`constructor()`](#constructor) | | Initialises an instance of `LibObject`.
-[`debug()`](#debug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
-[`emit()`](#emit) | final | Safely emits an event, catching any errors. <br>Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_emitter_emit_eventname_args).
-[`error()`](#error) | final | Writes a formatted error message to homebridge's standard error.
-[`info()`](#info) | final | Writes a formatted log message to homebridge's standard output.
-[`newError()`](#newerror) | final | Returns a newly created [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error), initialised with a formatted message.
-[`on()`](#on) | final | Registers an event listener.  Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_emitter_on_eventname_listener).
-[`warning()`](#warning) | final | Writes a formatted warning message to homebridge's standard error.
+[`debug()`](#methoddebug) | final | Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
+[`emit()`](#methodemit) | final | Safely emits an event, catching any errors.
+[`error()`](#methoderror) | final | Writes a formatted error message to homebridge's standard error.
+[`fatal()`](#methodfatal) | final | Writes a formatted error message to homebridge's standard error and shuts down homebridge.
+[`log()`](#methodlog) | final | Writes a formatted log message to homebridge's standard output.
+[`warn()`](#methodwarn) | final | Writes a formatted warning message to homebridge's standard error.
 
 #### `constructor()`
 Initialises an instance of `LibObject`.
@@ -40,19 +64,19 @@ Parameter | Type | Description
 --------- | ---- | -----------
 return value | `LibObject` | Newly created `LibObject` instance.
 `platform` | [`LibPlatform`](LibPlatform) | Reference to the platform plugin.  Stored in the `platform` property.
-`name` | string | Object name.  Stored in `name` property.
+`name` | string | Name to be prepended to messages issued by `debug()`, `error()`, `fatal()`, `log()`, and `warn()` methods.  Stored in `name` property.
 
-#### `debug()`
+#### Method `debug()`
 Writes a formatted debug message to homebridge's standard output, when homebridge was started with `-D`.
 ```javascript
-this.debug(msg, ...args)
+this.debug(format, ...args)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
-`msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
+`format, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v8.x/docs/api/util.html#util_util_format_format_args).
 
-#### `emit()`
-Safely emits an event, catching any errors.  Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_emitter_emit_eventname_args).
+#### Method `emit()`
+Safely emits an event, catching any errors.  Extended from [`EventEmitter`](https://nodejs.org/dist/latest-v8.x/docs/api/events.html#events_emitter_emit_eventname_args).
 ```javascript
 status = this.emit(eventName, ...args);
 ```
@@ -62,52 +86,47 @@ return value | boolean | `true` if event has listeners.
 `eventName` | string | Name of the event.
 `...args` | | Arguments passed to event listeners.
 
-#### `error()`
+#### Method `error()`
 Writes a formatted error message to homebridge's standard error.
 ```javascript
-this.error(msg, ...args)
+this.error(format, ...args)
+this.error(error)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
-`msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
+`format, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v8.x/docs/api/util.html#util_util_format_format_args).
+`error` | `Error` | [`Error`](https://nodejs.org/dist/latest-v8.x/docs/api/errors.html#errors_class_error) to be printed.
 
-#### `info()`
+#### Method `fatal()`
+Writes a formatted error message to homebridge's standard error and shuts down homebridge.
+```javascript
+this.fatal(format, ...args)
+this.fatal(error)
+```
+Parameter | Type | Description
+--------- | ---- | -----------
+`format, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v8.x/docs/api/util.html#util_util_format_format_args).
+`error` | `Error` | [`Error`](https://nodejs.org/dist/latest-v8.x/docs/api/errors.html#errors_class_error) to be printed.
+
+#### Method `log()`
 Writes a formatted log message to homebridge's standard output.
 ```javascript
-this.error(msg, ...args)
+this.log(format, ...args)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
-`msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
+`format, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v8.x/docs/api/util.html#util_util_format_format_args).
 
-#### `newError()`
-Returns a newly created [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error), initialised with a formatted message.
-```javascript
-myError = this.newError(msg, ...args);
-```
-Parameter | Type | Description
---------- | ---- | -----------
-return value | [`Error`](https://nodejs.org/dist/latest-v6.x/docs/api/errors.html#errors_class_error) | Newly created `Error`.
-`msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
-
-#### `on()`
-Registers an event listener.  Inherited from [`EventEmitter`](https://nodejs.org/dist/latest-v6.x/docs/api/events.html#events_emitter_on_eventname_listener).
-```javascript
-this.on(eventName, listener);
-```
-Parameter | Type | Description
---------- | ---- | -----------
-`eventName` | string | Name of the event.
-`listener` | function | Listener to be invoked when event is emitted.
-
-#### `warning()`
+#### Method `warn()`
 Writes a formatted warning message to homebridge's standard error.
 ```javascript
-this.warning(msg, ...args)
+this.warn(format, ...args)
+this.warn(error)
 ```
 Parameter | Type | Description
 --------- | ---- | -----------
-`msg, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v6.x/docs/api/util.html#util_util_format_format_args).
+`format, ...args` | string | `printf`-style message for [`util.format()`](https://nodejs.org/dist/latest-v8.x/docs/api/util.html#util_util_format_format_args).
+`error` | [`Error`](https://nodejs.org/dist/latest-v8.x/docs/api/errors.html#errors_class_error) | `Error` to be written.  Writes a full stack trace for programming errors
 
 ### Events
 `LibObject` does not emit any events.

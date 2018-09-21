@@ -1,4 +1,7 @@
-The homebridge-lib library provides a number of abstract superclasses, that act as delegates for a homebridge platform plugin, a HomeKit accessory, a HomeKit service, and a HomeKit characteristic:
+# homebridge-lib
+
+
+The homebridge-lib library provides a number of abstract superclasses, for a homebridge platform plugin, and for delegates of a HomeKit accessory, a HomeKit service, and a HomeKit characteristic:
 
 Abstract Class                           | Extends        | Delegate for        | HomeKit
 ---------------------------------------- | -------------- | ------------------- | -------------
@@ -21,15 +24,16 @@ File                   | Description
 [`lib/MyService.js`](service.js) | Expose device resource as HomeKit service, discover attributes.
 [`lib/MyCharacteristic.js`](characteristic.js) | Expose resource attribute as HomeKit characteristic.
 
+## Helper Classes
+
 The homebridge-lib library also provides a number of helper classes, to support plugins:
 
 Helper class                               | Description
 ------------------------------------------ | ------------------
-[`CustomHomeKitTypes`](CustomHomeKitTypes) | Abstract superclass for custom HomeKit Services and Characteristics.
-[`EveHomeKitTypes`](EveHomeKitTypes)       | Custom HomeKit Services and Characteristics used by [Eve](https://www.elgato.com/en/eve/eve-app). <br>Extends `CustomHomeKitTypes`.
+[`CustomHomeKitTypes`](CustomHomeKitTypes) | Abstract superclass for custom HomeKit services and characteristics.
+[`EveHomeKitTypes`](EveHomeKitTypes)       | Custom HomeKit services and characteristics used by the [Eve](https://www.evehome.com/en/eve-app) app. <br>Extends `CustomHomeKitTypes`.
 [`JsonFormatter`](JsonFormatter)           | JSON formatter.
-[`MyHomeKitTypes`](MyHomeKitTypes)         | My own collection of custom HomeKit Services and Characteristics. <br>Extends `CustomHomeKitTypes`.
-[`OptionParser`](OptionParser)             | Parser for options object (and other parameters).
+[`MyHomeKitTypes`](MyHomeKitTypes)         | My own collection of custom HomeKit services and characteristics. <br>Extends `CustomHomeKitTypes`.
+[`OptionParser`](OptionParser)             | Parser for an `options` object (and other parameters, like `config.json`).
 [`RestClient`](RestClient)                 | REST API client connection.
 [`UpnpMonitor`](UpnpMonitor)               | UPnP monitor.
-[`WsMonitor`](WsMonitor)                   | Websocket monitor.

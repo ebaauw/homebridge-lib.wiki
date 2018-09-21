@@ -1,3 +1,4 @@
+# `index.js`
 A plugin, `MyPlatform`, based on homebridge-lib needs an `index.js` with the following code to load the plugin:
 ```javascript
 const MyPlatform = require('./lib/MyPlatform');
