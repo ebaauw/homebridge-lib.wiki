@@ -21,4 +21,7 @@ Consumer-grade routers and switches tend to optimise your network traffic, by on
 Best turn off this feature (usually called IGMP snooping).
 If your router doesn't allow this (e.g. Fritz!Box devices), make sure all your WiFi access points are connected to the same network interface on your router.
 
-The HomeKit Framework only runs on secure Apple devices (iOS, iPadOS, tvOS, watchOS, and with the recent releases, macOS).
+### Home Configuration
+HAP only supports interacting with HomeKit accessories.
+Other HomeKit objects, likes Rooms, Groups, Scenes, and Automations can only be accessed through the HomeKit API.
+This HomeKit API only runs on secure Apple devices (iOS, iPadOS, tvOS, watchOS, and with the recent releases, macOS).
