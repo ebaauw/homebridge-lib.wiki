@@ -118,5 +118,5 @@ Value | Description | Stars | VOC level<br>ppb | VOC density<br>µg/m³
 4 | Inferior | 2 | 360 - 719 | 1645 - 3285
 5 | Poor | 1 | 720 - | 3290
 
-## IKEA Starkvind
+### IKEA Starkvind
 The IKEA Starkvind air purifier measures PM<sub>2.5</sub> density in µg/m³.
