@@ -65,15 +65,19 @@ Below is an overview of known fingerprints:
 
 Device | Year | Gen | Fingerprint
 -- | -- | -- | --
-Eve Door & Window | 2015 | 1 |
+Eve Door & Window | 2015 | 1 | `01 0601`
 Eve Door & Window | 2020 | 3 | `01 0601`
+Eve Energy | ? | ? | `04 0102 0202 0702 0F03`
 Eve Energy (EU) | 2015 | 1 |
 Eve Energy (EU) | 2020 | 4 | `06 0B02 0C02 0D02 0702 0E01 0102`*
 Eve Light Switch | ? | ? | `0E01`
-Eve Motion | ? | ? | `01 1C01` 
+Eve Motion | ? | ? | `02 1301 1C01`
+Eve Room | 2015 | 1 | `04 0102 0202 0402 0F03`
 Eve Room | 2018 | 2 | `07 0102 0202 2202 2901 2501 2302 2801`
 Eve Room | 2021 | 3 | `07 0102 0202 2202 2801`
+Eve Thermo | ? | ? | `05 0102 1102 1001 1201 1D01`
 Eve Thermo | 2020 | 4 | `06 0102 1102 1001 1201 1D01 2302`
+Eve Weather | 2015 | 1 | `03 0102 0202 0302`
 Eve Weather | 2021 | 2 | `05 0102 0202 0302 2701 2F01`
 
 *) Periodic entries use a bitmap of 0x2F, excluding type `0E`.  Event entries, when switching the smart plug on or off, use a bitmap of 0x10, only including type `0E`.  The value for type `01` doesn't seem to be the temperature.
