@@ -121,7 +121,7 @@ Type | Len | Quantity | Unit | Characteristic
 `24` |   | StatelessSwitchEvent | |
 `25` | 1 | Battery Level | % | `BatteryLevel`
 `26` |   | Lock | |
-`27` | 1 | Air Pressure Change | | --
+`27` | 1 | Air Pressure Change | -- | --
 `28` | 1 | Air Quality | -- | `AirQuality`
 `29` | 1 | ? | |
 `2F` | 1 | ? | |
