@@ -34,9 +34,9 @@ UUID | Characteristic | rw | Description
 `11C` | `HistoryRequest` | w | Used in conjunction with `HistoryEntries` to report the history entries.
 `11D` | `ConfigCommand` | w | Used in conjunction with `ConfigData` to maintain the accessory configuration.
 `11E` | ? | rw | Accessory type and version.  Used to show the user manual and for firmware updates.
-`158` | ? | rw | Unknown.  Seen on the Eve Thermo.
 `121` | `SetTime` | rw | Timestamp of current time.
 `131` | `ConfigData` | r | Used in conjunction with `ConfigCommand` to maintain the accessory configuration.
+`158` | ? | rw | Unknown.  Seen on the Eve Thermo.
 
 Timestamps are 32-bit integer values, the number of seconds since 2001-01-01T00:00:00Z.
 The other characteristic are of type DATA.
