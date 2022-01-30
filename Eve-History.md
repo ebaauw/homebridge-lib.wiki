@@ -28,15 +28,15 @@ This service carries the following custom characteristics:
 
 UUID | Characteristic | rw | Description
 -- | -- | -- | --
-`112` | `ResetTotal` | rw | Timestamp of the most recent reset of cumulative values (e.g. for total consumption, times opened).
+`131` | `ConfigData` | r | Used in conjunction with `ConfigCommand` to maintain the accessory configuration.
+`11D` | `ConfigCommand` | w | Used in conjunction with `ConfigData` to maintain the accessory configuration.
+`158` | ? | rw | Found on accessories with Thread support.
 `116` | `HistoryStatus` | r | History configuration and status including the index of the most recent entry.
 `117` | `HistoryEntries` | r | Used in conjunction with `HistoryRequest` to report the history entries.
 `11C` | `HistoryRequest` | w | Used in conjunction with `HistoryEntries` to report the history entries.
-`11D` | `ConfigCommand` | w | Used in conjunction with `ConfigData` to maintain the accessory configuration.
+`121` | `SetTime` | w | Timestamp of current time.
+`112` | `ResetTotal` | rw | Timestamp of the most recent reset of cumulative values (e.g. for total consumption, times opened).
 `11E` | ? | rw | Accessory type and version.  Used to show the user manual and for firmware updates.
-`121` | `SetTime` | rw | Timestamp of current time.
-`131` | `ConfigData` | r | Used in conjunction with `ConfigCommand` to maintain the accessory configuration.
-`158` | ? | rw | Unknown.  Seen on the Eve Thermo.
 
 Timestamps are 32-bit integer values, the number of seconds since 2001-01-01T00:00:00Z.
 The other characteristic are of type DATA.
