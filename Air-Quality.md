@@ -7,9 +7,11 @@ These quantities are obviously related, but the conversion depends on the pollut
 
 Different pollutants have different threshold values for air quality levels.
 Worse: different authorities use different thresholds and even different levels.
+Consequently, different models air quality sensor might report different air quality levels, even when measuring the same pollutant.
 
 In HomeKit, `AirQuality` summarises the quality of the air into one of five levels: _Excellent_, _Good_, _Fair_, _Inferior_, _Poor_.
 Depending on the pollutant, HomeKit includes a characteristic for the level or for the density.
+The mapping of the pollutant level or density to the air quality level is left to the accessory.
 
 ### Eve Room
 The Eve Room measures Volatile organic compounds (VOC).
