@@ -72,13 +72,19 @@ Tag | Len | Quantity | Unit | Characteristic
 
 ### Fingerprints
 `HistoryStatus` (116) contains a fingerprint indicating what quantities are included in the history for the accessory.
-This fingerprint consists of a byte for the number of quantities, followed by a tag, length pair per quantity.
+This fingerprint consists of a byte for the number of quantities, followed by a tag/length-pair per quantity.
 
-Device | Gen | Fingerprint
--- | -- | --
-Eve Door | 3 | `01 0601`
-Eve Energy (EU) | 4 | `06 0B02 0C02 0D02 0702 0E01 0102`
-Eve Room | 2 | `07 0102 0202 2202 2901 2501 2302 2801`
-Eve Room | 3 | `07 0102 0202 2202 2801`
-Eve Thermo | 3 | `06 0102 1102 1001 1201 1D01 2302`
-Eve Weather | 3 | `05 0102 0202 0302 2701 2F01`
+Device | Year | Gen | Fingerprint
+-- | -- | -- | --
+Eve Door & Window | 2015 | 1 |
+Eve Door & Window | 2020 | 3 | `01 0601`
+Eve Energy (EU) | 2015 | 1 |
+Eve Energy (EU) | 2020 | 4 | `06 0B02 0C02 0D02 0702 0E01 0102`*
+Eve Light Switch | ? | ? | `0E01`
+Eve Motion | ? | ? | `01 1C01` 
+Eve Room | 2018 | 2 | `07 0102 0202 2202 2901 2501 2302 2801`
+Eve Room | 2021 | 3 | `07 0102 0202 2202 2801`
+Eve Thermo | 2020 | 4 | `06 0102 1102 1001 1201 1D01 2302`
+Eve Weather | 2021 | 2 | `05 0102 0202 0302 2701 2F01`
+
+*) Entries use a bitmap of 0x2F, excluding tag `0E`.
