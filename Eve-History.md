@@ -87,4 +87,4 @@ Eve Room | 2021 | 3 | `07 0102 0202 2202 2801`
 Eve Thermo | 2020 | 4 | `06 0102 1102 1001 1201 1D01 2302`
 Eve Weather | 2021 | 2 | `05 0102 0202 0302 2701 2F01`
 
-*) Entries use a bitmap of 0x2F, excluding tag `0E`.
+*) Periodic entries use a bitmap of 0x2F, excluding tag `0E`.  Event entries when switching the smart plug use a bitmap of 0x10, only including `0E`.  The value for tag `01` doesn't seem to be the temperature.
