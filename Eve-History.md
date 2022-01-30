@@ -68,7 +68,7 @@ Device | Year | Gen | Fingerprint
 Eve Door & Window | 2015 | 1 | `01 0601`
 Eve Door & Window | 2020 | 3 | `01 0601`
 Eve Energy | ? | ? | `04 0102 0202 0702 0F03`
-Eve Energy (EU) | 2015 | 1 |
+Eve Energy (EU) | 2015 | 1 | `05 0502 0B02 0C02 0D02 0702`
 Eve Energy (EU) | 2020 | 4 | `06 0B02 0C02 0D02 0702 0E01 0102`*
 Eve Light Switch | ? | ? | `0E01`
 Eve Motion | ? | ? | `02 1301 1C01`
