@@ -7,13 +7,11 @@ UUID | Characteristic | rw | Description
 116 | `HistoryStatus` | r | Indicates to the Eve app that history is available.
 117 | `HistoryEntries` | r | Reports the history entries to the Eve app.
 11C | `HistoryRequest` | w | Used by Eve app to indicate which history entries it wants.
-11D | | |
-11E | | |
+11D | `SetConfig` | w |
+11E | ? | rw | Used for firmware updates.
+158 | ? | rw | On Eve Thermo
 121 | `SetTime` | rw | Used by the Eve app to sync the accessory time.
-131 | | |
-
-| `ConfigRequest` | w |
-| `ConfigResponse` | r |
+131 | `GetConfig` | r |
 
 All characteristics use little-endian integer values.
 Timestamps are 32-bit integer values, the number of seconds since 2001/01/01, or since a reference time or time of last reset.
