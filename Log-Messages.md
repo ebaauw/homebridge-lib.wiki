@@ -75,7 +75,7 @@ To manage the log level from HomeKit, include a `CharacteristicDelegete` for the
     this.addCharacteristicDelegate({
       key: 'logLevel',
       Characteristic: this.Characteristics.my.LogLevel,
-      value: this.accessory.logLevel
+      value: this.accessoryDelegate.logLevel
     })
 ```
 
