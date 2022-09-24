@@ -114,9 +114,8 @@ Homebridge prepends the message with a timestamp, and the plugin name.
 
 An instance of `CommandLineTool` is regular programme, that might be invoked from the command line, or run in the background as a service.
  
-By default, a `CommandLineTool` instance runs at log level 0.
-This might be changed on startup, typically by passing a command-line parameter `-v` or `--verbose` for log level 1,
-`-D` or `--debug` for log level 2,
+By default, a `CommandLineTool` instance runs at log level 1.
+This might be changed on startup, typically by passing a command-line parameter `-D` or `--debug` for log level 2,
 `-DD` or `--debug --debug` for log level 3, or
 `-DDD` or `--debug --debug --debug` for log level 4.
 
