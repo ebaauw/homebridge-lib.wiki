@@ -66,21 +66,30 @@ This section lists the technical implementation for developers of plugins based 
 By default, the maximum value is 3.
 To change that, pass `props: { maxValue: 4 }` to `addCharacteristicDelegate()`.
 
-Each `AccessoryDelegate` instance has a `logLevel` property.
-By default, this property is read/write, to support an independent log level for the accessory.
-One of the services needs to expose the `LogLevel` characteristic, and set the accessory's `logLevel` when it's changed:
+Each `Delegate` instance has a `logLevel` property, which is fixed to 2.
+`CharacteristicDelegate` and `ServiceDelegate` override this property, returning the `logLevel` value of the associated `AccessoryDelegate` instead.
+`AccessoryDelegate` overrides this property, returning the `logLevel` value of the associated `Platform`.
+
+To manage the log level from HomeKit, include a `CharacteristicDelegete` for the `LogLevel` characteristic in one of its `ServiceDelegate` children.
 ```javascript
     this.addCharacteristicDelegate({
       key: 'logLevel',
       Characteristic: this.Characteristics.my.LogLevel,
-      props: { maxValue: 4 },
-      value: accessoryDelegate.platform.logLevel
-    }).on('didSet', (value) => {
-      accessoryDelegate.logLevel = value
+      value: this.accessory.logLevel
     })
 ```
 
-For plugins that don't have separate API calls for different accessories, like Homebridge OTGW or Homebridge P1, the `logLevel` can be maintained at the platform level.
+Next, call `AccessoryDelegate.manageLogLevel()` to re-define `logLevel` to return the value of the `CharacteristicDelegate` instead.
+```javascript
+    this.manageLogLevel(this.service.characteristicDelegate('logLevel'))
+```
+To inherit the log level from another accessory, use `AccessoryDelegate.inheritLogLevel()`.
+
+For plugins that don't have separate API calls for different accessories, like Homebridge OTGW, Homebridge P1, or Homebridge WS, the `logLevel` can be maintained at the platform level.
+```javascript
+    this.manageLogLevel(this.service.characteristicDelegate('logLevel'), true)
+```
+Note that only the first `AccessoryDelegate` to call this gets to maintain the `Platform` log level.
 
 
 ### `Delegate` and Subclasses
@@ -95,9 +104,6 @@ Method | Level | Output   | Colour | Description
 `debug()`   | 2 | `stdout` | grey   | Writes a debug message (in grey) to the standard output, when `logLevel` is at least 2, and Homebridge debug mode has been enabled.
 `vdebug()`  | 3 | `stdout` | grey   | Writes a verbose debug message (in grey) to the standard output. when `logLevel` is at least 3, and Homebridge debug mode has been enabled.
 `vvdebug()` | 4 | `stdout` | grey   | Writes a verbose debug message (in grey) to the standard output. when `logLevel` is at least 3, and Homebridge debug mode has been enabled.
-
-For `ServiceDelegate` and `CharacteristicDelegate`, the log level of the associated `AccessoryDelegate` is used.
-For `AccessoryDelegate`, the log level of the associated `Platform` is used, when it inherits the log level from the plugin.
 
 For `ServiceDelegate` and `CharacteristicDelegate`, Homebridge Lib prepends the message with the service name.
 For `AccessoryDelegate`, Homebridge Lib prepends the message with the accessory name.
